@@ -99,6 +99,12 @@ message BulletInit {
   uint32 tick = 1;
   uint64 shooter = 2;
   string ordnance_odf = 3;
+
+  // Replay mode data
+  // Where the ordnance was created and its initial velocity in m/s, as the game reports them.
+  // Normalize the velocity to get the direction of the shot.
+  Vec3 position = 4;
+  Vec3 velocity = 5;
 }
 
 // Either shooter or victim must be a player for this event to be recorded right now,
@@ -135,6 +141,23 @@ message DamageDealt {
   float amount = 9;
 }
 
+// The controls of the craft or pilot the player is in, see VehicleControls in ScriptUtils.h.
+// Controls that are not in use are not written, so an unset field means 0 or false.
+message PlayerControls {
+  float braccel = 1; // forward/backward
+  float steer = 2;
+  float pitch = 3;
+  float strafe = 4;
+  bool jump = 5;
+  bool deploy = 6;
+  bool eject = 7;
+  bool abandon = 8;
+  bool fire = 9;
+  bool next = 10;
+  bool prev = 11;
+  bool special = 12;
+}
+
 message PlayerState {
   uint64 player = 1;
   Vec3 position = 2;
@@ -146,6 +169,7 @@ message PlayerState {
 
   // Replay mode data
   Quat orientation = 9;
+  PlayerControls controls = 10;
 }
 
 // Unused, planned for replay mode

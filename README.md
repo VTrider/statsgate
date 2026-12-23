@@ -18,6 +18,9 @@ Simply run statslauncher.exe with BZCC open and it will start the stat client. U
 in the console for a list of commands. Games will be automatically recorded until you close BZCC. 
 The stat sessions will be saved to the `statsgate` folder in mydocs. 
 
+Set `record_replay_data = true` in `statsgate.toml` to also record every player's orientation and controls,
+and the position and velocity of every shot. The files get noticeably larger, so it is off by default.
+
 ## Website
 
 For the latest data go to https://vtstats.bz

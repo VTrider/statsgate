@@ -102,6 +102,7 @@ namespace statsgate
 			bool enable_recorder;
 			std::string output_directory;
 			output_format output_format;
+			bool record_replay_data = false; // player orientation and controls, shot position and velocity
 		};
 
 		friend struct glz::meta<stat_client::config>;
@@ -145,6 +146,7 @@ namespace statsgate
 		ScrapStatus get_scrap_status(int teamnum);
 		std::string get_gameobj_class(Handle h);
         statsgate::Quat get_obj_orientation(Handle h);
+        statsgate::PlayerControls get_player_controls(Handle h);
 	};
 }
 

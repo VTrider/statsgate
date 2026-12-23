@@ -243,6 +243,12 @@ namespace statsgate
 			player->set_odf(get_odf(h));
 
 			player->set_has_target(GetUserTarget(teamnum) ? true : false);
+
+			if (client_config.record_replay_data && IsAround(h))
+			{
+				*player->mutable_orientation() = get_obj_orientation(h);
+				*player->mutable_controls() = get_player_controls(h);
+			}
 		}
 
 		record_resource_state(tick);
@@ -346,8 +352,8 @@ namespace statsgate
 		snipe->set_victim_odf(get_odf(victimHandle));
 	}
 
-	void stat_client::record_bullet_init(Handle shooterHandle, [[maybe_unused]] const Matrix& ordnanceMat,
-            [[maybe_unused]] const Vector& ordnanceVel, [[maybe_unused]] int ordnanceTeam, [[maybe_unused]] float ordnanceLifespan, const char* pOrdnanceODF)
+	void stat_client::record_bullet_init(Handle shooterHandle, const Matrix& ordnanceMat,
+            const Vector& ordnanceVel, [[maybe_unused]] int ordnanceTeam, [[maybe_unused]] float ordnanceLifespan, const char* pOrdnanceODF)
 	{
 		if (!is_player(shooterHandle))
 			return;
@@ -356,6 +362,19 @@ namespace statsgate
 		init->set_tick(GetLockstepTurn());
 		init->set_shooter(s64_from_h(shooterHandle));
 		init->set_ordnance_odf(pOrdnanceODF);
+
+		if (!client_config.record_replay_data)
+			return;
+
+		auto* position = init->mutable_position();
+		position->set_x(ordnanceMat.posit.x);
+		position->set_y(ordnanceMat.posit.y);
+		position->set_z(ordnanceMat.posit.z);
+
+		auto* velocity = init->mutable_velocity();
+		velocity->set_x(ordnanceVel.x);
+		velocity->set_y(ordnanceVel.y);
+		velocity->set_z(ordnanceVel.z);
 	}
 
 	void stat_client::record_damage(const int curWorld, Handle h, const char* pContext, const DAMAGE& dmg)
@@ -716,6 +735,11 @@ namespace statsgate
 			exu2::PrintConsoleMessage("{}", client_config.enable_recorder);
 		});
 
+		command replay_data("stats.config.replay_data", [this]()
+		{
+			exu2::PrintConsoleMessage("{}", client_config.record_replay_data);
+		});
+
 		const std::string client_type_str = [this]()
 		{
 			using enum type;
@@ -864,5 +888,27 @@ namespace statsgate
         mq.set_w(q.w);
 
         return mq;
+    }
+
+    statsgate::PlayerControls stat_client::get_player_controls(Handle h)
+    {
+        const VehicleControls c = GetControls(h);
+
+        // Only write the controls in use, this runs every tick for every player
+        statsgate::PlayerControls mc;
+        if (c.braccel != 0.0f) mc.set_braccel(c.braccel);
+        if (c.steer != 0.0f) mc.set_steer(c.steer);
+        if (c.pitch != 0.0f) mc.set_pitch(c.pitch);
+        if (c.strafe != 0.0f) mc.set_strafe(c.strafe);
+        if (c.jump) mc.set_jump(true);
+        if (c.deploy) mc.set_deploy(true);
+        if (c.eject) mc.set_eject(true);
+        if (c.abandon) mc.set_abandon(true);
+        if (c.fire) mc.set_fire(true);
+        if (c.next) mc.set_next(true);
+        if (c.prev) mc.set_prev(true);
+        if (c.special) mc.set_special(true);
+
+        return mc;
     }
 }

@@ -211,6 +211,42 @@ struct PlayerInfoDefaultTypeInternal {
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
     PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 PlayerInfoDefaultTypeInternal _PlayerInfo_default_instance_;
 
+inline constexpr PlayerControls::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : _cached_size_{0},
+        braccel_{0},
+        steer_{0},
+        pitch_{0},
+        strafe_{0},
+        jump_{false},
+        deploy_{false},
+        eject_{false},
+        abandon_{false},
+        fire_{false},
+        next_{false},
+        prev_{false},
+        special_{false} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR PlayerControls::PlayerControls(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(PlayerControls_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct PlayerControlsDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR PlayerControlsDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~PlayerControlsDefaultTypeInternal() {}
+  union {
+    PlayerControls _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 PlayerControlsDefaultTypeInternal _PlayerControls_default_instance_;
+
 inline constexpr PickupPowerup::Impl_::Impl_(
     ::_pbi::ConstantInitialized) noexcept
       : _cached_size_{0},
@@ -321,35 +357,6 @@ struct DamageDealtDefaultTypeInternal {
 
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
     PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 DamageDealtDefaultTypeInternal _DamageDealt_default_instance_;
-
-inline constexpr BulletInit::Impl_::Impl_(
-    ::_pbi::ConstantInitialized) noexcept
-      : _cached_size_{0},
-        ordnance_odf_(
-            &::google::protobuf::internal::fixed_address_empty_string,
-            ::_pbi::ConstantInitialized()),
-        shooter_{::uint64_t{0u}},
-        tick_{0u} {}
-
-template <typename>
-PROTOBUF_CONSTEXPR BulletInit::BulletInit(::_pbi::ConstantInitialized)
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-    : ::google::protobuf::Message(BulletInit_class_data_.base()),
-#else   // PROTOBUF_CUSTOM_VTABLE
-    : ::google::protobuf::Message(),
-#endif  // PROTOBUF_CUSTOM_VTABLE
-      _impl_(::_pbi::ConstantInitialized()) {
-}
-struct BulletInitDefaultTypeInternal {
-  PROTOBUF_CONSTEXPR BulletInitDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
-  ~BulletInitDefaultTypeInternal() {}
-  union {
-    BulletInit _instance;
-  };
-};
-
-PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
-    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 BulletInitDefaultTypeInternal _BulletInit_default_instance_;
 
 inline constexpr BulletHit::Impl_::Impl_(
     ::_pbi::ConstantInitialized) noexcept
@@ -473,6 +480,7 @@ inline constexpr PlayerState::Impl_::Impl_(
             ::_pbi::ConstantInitialized()),
         position_{nullptr},
         orientation_{nullptr},
+        controls_{nullptr},
         player_{::uint64_t{0u}},
         speed_{0},
         health_{0},
@@ -498,6 +506,37 @@ struct PlayerStateDefaultTypeInternal {
 
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
     PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 PlayerStateDefaultTypeInternal _PlayerState_default_instance_;
+
+inline constexpr BulletInit::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : _cached_size_{0},
+        ordnance_odf_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        position_{nullptr},
+        velocity_{nullptr},
+        shooter_{::uint64_t{0u}},
+        tick_{0u} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR BulletInit::BulletInit(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(BulletInit_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct BulletInitDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR BulletInitDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~BulletInitDefaultTypeInternal() {}
+  union {
+    BulletInit _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 BulletInitDefaultTypeInternal _BulletInit_default_instance_;
 
 inline constexpr BuildEvent::Impl_::Impl_(
     ::_pbi::ConstantInitialized) noexcept
@@ -723,13 +762,17 @@ const ::uint32_t
         18,
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::statsgate::BulletInit, _impl_._has_bits_),
-        6, // hasbit index offset
+        8, // hasbit index offset
         PROTOBUF_FIELD_OFFSET(::statsgate::BulletInit, _impl_.tick_),
         PROTOBUF_FIELD_OFFSET(::statsgate::BulletInit, _impl_.shooter_),
         PROTOBUF_FIELD_OFFSET(::statsgate::BulletInit, _impl_.ordnance_odf_),
-        2,
-        1,
+        PROTOBUF_FIELD_OFFSET(::statsgate::BulletInit, _impl_.position_),
+        PROTOBUF_FIELD_OFFSET(::statsgate::BulletInit, _impl_.velocity_),
+        4,
+        3,
         0,
+        1,
+        2,
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::statsgate::BulletHit, _impl_._has_bits_),
         10, // hasbit index offset
@@ -773,8 +816,35 @@ const ::uint32_t
         2,
         8,
         0x081, // bitmap
+        PROTOBUF_FIELD_OFFSET(::statsgate::PlayerControls, _impl_._has_bits_),
+        15, // hasbit index offset
+        PROTOBUF_FIELD_OFFSET(::statsgate::PlayerControls, _impl_.braccel_),
+        PROTOBUF_FIELD_OFFSET(::statsgate::PlayerControls, _impl_.steer_),
+        PROTOBUF_FIELD_OFFSET(::statsgate::PlayerControls, _impl_.pitch_),
+        PROTOBUF_FIELD_OFFSET(::statsgate::PlayerControls, _impl_.strafe_),
+        PROTOBUF_FIELD_OFFSET(::statsgate::PlayerControls, _impl_.jump_),
+        PROTOBUF_FIELD_OFFSET(::statsgate::PlayerControls, _impl_.deploy_),
+        PROTOBUF_FIELD_OFFSET(::statsgate::PlayerControls, _impl_.eject_),
+        PROTOBUF_FIELD_OFFSET(::statsgate::PlayerControls, _impl_.abandon_),
+        PROTOBUF_FIELD_OFFSET(::statsgate::PlayerControls, _impl_.fire_),
+        PROTOBUF_FIELD_OFFSET(::statsgate::PlayerControls, _impl_.next_),
+        PROTOBUF_FIELD_OFFSET(::statsgate::PlayerControls, _impl_.prev_),
+        PROTOBUF_FIELD_OFFSET(::statsgate::PlayerControls, _impl_.special_),
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::statsgate::PlayerState, _impl_._has_bits_),
-        11, // hasbit index offset
+        12, // hasbit index offset
         PROTOBUF_FIELD_OFFSET(::statsgate::PlayerState, _impl_.player_),
         PROTOBUF_FIELD_OFFSET(::statsgate::PlayerState, _impl_.position_),
         PROTOBUF_FIELD_OFFSET(::statsgate::PlayerState, _impl_.speed_),
@@ -783,14 +853,16 @@ const ::uint32_t
         PROTOBUF_FIELD_OFFSET(::statsgate::PlayerState, _impl_.odf_),
         PROTOBUF_FIELD_OFFSET(::statsgate::PlayerState, _impl_.has_target_),
         PROTOBUF_FIELD_OFFSET(::statsgate::PlayerState, _impl_.orientation_),
-        3,
-        1,
+        PROTOBUF_FIELD_OFFSET(::statsgate::PlayerState, _impl_.controls_),
         4,
+        1,
         5,
         6,
-        0,
         7,
+        0,
+        8,
         2,
+        3,
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::statsgate::AIState, _impl_._has_bits_),
         8, // hasbit index offset
@@ -959,20 +1031,21 @@ static const ::_pbi::MigrationSchema
         {20, sizeof(::statsgate::PlayerInfo)},
         {29, sizeof(::statsgate::StatHeader)},
         {70, sizeof(::statsgate::BulletInit)},
-        {79, sizeof(::statsgate::BulletHit)},
-        {96, sizeof(::statsgate::DamageDealt)},
-        {121, sizeof(::statsgate::PlayerState)},
-        {140, sizeof(::statsgate::AIState)},
-        {153, sizeof(::statsgate::ResourceState)},
-        {166, sizeof(::statsgate::UpdateTick)},
-        {177, sizeof(::statsgate::UnitDestroyed)},
-        {198, sizeof(::statsgate::UnitSniped)},
-        {215, sizeof(::statsgate::PickupPowerup)},
-        {230, sizeof(::statsgate::BuildEvent)},
-        {249, sizeof(::statsgate::PoolPlanted)},
-        {260, sizeof(::statsgate::MagnetForce)},
-        {279, sizeof(::statsgate::StatEvent)},
-        {292, sizeof(::statsgate::ClientStatSession)},
+        {83, sizeof(::statsgate::BulletHit)},
+        {100, sizeof(::statsgate::DamageDealt)},
+        {125, sizeof(::statsgate::PlayerControls)},
+        {152, sizeof(::statsgate::PlayerState)},
+        {173, sizeof(::statsgate::AIState)},
+        {186, sizeof(::statsgate::ResourceState)},
+        {199, sizeof(::statsgate::UpdateTick)},
+        {210, sizeof(::statsgate::UnitDestroyed)},
+        {231, sizeof(::statsgate::UnitSniped)},
+        {248, sizeof(::statsgate::PickupPowerup)},
+        {263, sizeof(::statsgate::BuildEvent)},
+        {282, sizeof(::statsgate::PoolPlanted)},
+        {293, sizeof(::statsgate::MagnetForce)},
+        {312, sizeof(::statsgate::StatEvent)},
+        {325, sizeof(::statsgate::ClientStatSession)},
 };
 static const ::_pb::Message* PROTOBUF_NONNULL const file_default_instances[] = {
     &::statsgate::_Vec3_default_instance_._instance,
@@ -982,6 +1055,7 @@ static const ::_pb::Message* PROTOBUF_NONNULL const file_default_instances[] = {
     &::statsgate::_BulletInit_default_instance_._instance,
     &::statsgate::_BulletHit_default_instance_._instance,
     &::statsgate::_DamageDealt_default_instance_._instance,
+    &::statsgate::_PlayerControls_default_instance_._instance,
     &::statsgate::_PlayerState_default_instance_._instance,
     &::statsgate::_AIState_default_instance_._instance,
     &::statsgate::_ResourceState_default_instance_._instance,
@@ -1017,97 +1091,105 @@ const char descriptor_table_protodef_statsgate_2eproto[] ABSL_ATTRIBUTE_SECTION_
     "gate.Outcome\022&\n\007players\030\026 \003(\0132\025.statsgat"
     "e.PlayerInfo\022.\n\rrecorder_type\030\027 \001(\0162\027.st"
     "atsgate.RecorderTypeJ\004\010\006\020\007J\004\010\007\020\010J\004\010\t\020\nJ\004"
-    "\010\n\020\013\"A\n\nBulletInit\022\014\n\004tick\030\001 \001(\r\022\017\n\007shoo"
-    "ter\030\002 \001(\004\022\024\n\014ordnance_odf\030\003 \001(\t\"\225\001\n\tBull"
-    "etHit\022\014\n\004tick\030\001 \001(\r\022\017\n\007shooter\030\002 \001(\004\022\024\n\014"
-    "ordnance_odf\030\003 \001(\t\022\016\n\006victim\030\004 \001(\004\022\022\n\nvi"
-    "ctim_odf\030\005 \001(\t\022\023\n\013shooter_odf\030\006 \001(\t\022\032\n\022d"
-    "istance_to_target\030\007 \001(\002\"\345\001\n\013DamageDealt\022"
-    "\014\n\004tick\030\001 \001(\r\022\017\n\007shooter\030\002 \001(\004\022\024\n\014shoote"
-    "r_team\030\003 \001(\005\022\023\n\013shooter_odf\030\004 \001(\t\022\026\n\016sho"
-    "oter_handle\030\n \001(\r\022\016\n\006victim\030\005 \001(\004\022\023\n\013vic"
-    "tim_team\030\006 \001(\005\022\022\n\nvictim_odf\030\007 \001(\t\022\025\n\rvi"
-    "ctim_handle\030\013 \001(\r\022\024\n\014ordnance_odf\030\010 \001(\t\022"
-    "\016\n\006amount\030\t \001(\002\"\264\001\n\013PlayerState\022\016\n\006playe"
-    "r\030\001 \001(\004\022!\n\010position\030\002 \001(\0132\017.statsgate.Ve"
-    "c3\022\r\n\005speed\030\003 \001(\002\022\016\n\006health\030\004 \001(\002\022\014\n\004amm"
-    "o\030\005 \001(\002\022\013\n\003odf\030\006 \001(\t\022\022\n\nhas_target\030\007 \001(\010"
-    "\022$\n\013orientation\030\t \001(\0132\017.statsgate.Quat\"}"
-    "\n\007AIState\022\013\n\003odf\030\001 \001(\t\022!\n\010position\030\002 \001(\013"
-    "2\017.statsgate.Vec3\022$\n\013orientation\030\003 \001(\0132\017"
-    ".statsgate.Quat\022\016\n\006health\030\004 \001(\002\022\014\n\004ammo\030"
-    "\005 \001(\002\"\222\001\n\rResourceState\022\025\n\rcurrent_scrap"
-    "\030\001 \001(\r\022\021\n\tmax_scrap\030\002 \001(\r\022,\n\014scrap_statu"
-    "s\030\003 \001(\0162\026.statsgate.ScrapStatus\022\022\n\npool_"
-    "count\030\004 \001(\r\022\025\n\rupgrade_count\030\005 \001(\r\"\251\001\n\nU"
-    "pdateTick\022\014\n\004tick\030\001 \001(\r\022\'\n\007players\030\002 \003(\013"
-    "2\026.statsgate.PlayerState\0221\n\017team1_resour"
-    "ces\030\003 \001(\0132\030.statsgate.ResourceState\0221\n\017t"
-    "eam2_resources\030\004 \001(\0132\030.statsgate.Resourc"
-    "eState\"\275\001\n\rUnitDestroyed\022\014\n\004tick\030\001 \001(\r\022\016"
-    "\n\006killer\030\002 \001(\004\022\023\n\013killer_team\030\003 \001(\r\022\022\n\nk"
-    "iller_odf\030\004 \001(\t\022\025\n\rkiller_handle\030\010 \001(\r\022\016"
-    "\n\006victim\030\005 \001(\004\022\023\n\013victim_team\030\006 \001(\r\022\022\n\nv"
-    "ictim_odf\030\007 \001(\t\022\025\n\rvictim_handle\030\t \001(\r\"\217"
-    "\001\n\nUnitSniped\022\014\n\004tick\030\001 \001(\r\022\017\n\007shooter\030\002"
-    " \001(\004\022\024\n\014shooter_team\030\003 \001(\r\022\023\n\013shooter_od"
-    "f\030\004 \001(\t\022\016\n\006victim\030\005 \001(\004\022\023\n\013victim_team\030\006"
-    " \001(\r\022\022\n\nvictim_odf\030\007 \001(\t\"\201\001\n\rPickupPower"
-    "up\022\014\n\004tick\030\001 \001(\r\022\016\n\006picker\030\002 \001(\004\022\023\n\013pick"
-    "er_team\030\003 \001(\r\022\022\n\npicker_odf\030\004 \001(\t\022\024\n\014pow"
-    "erup_team\030\005 \001(\r\022\023\n\013powerup_odf\030\006 \001(\t\"\375\001\n"
-    "\nBuildEvent\022\014\n\004tick\030\001 \001(\r\022\'\n\004type\030\002 \001(\0162"
-    "\031.statsgate.BuildEventType\022)\n\010producer\030\003"
-    " \001(\0162\027.statsgate.ProducerType\022\017\n\007teamnum"
-    "\030\004 \001(\r\022\021\n\tbuild_odf\030\005 \001(\t\022\'\n\016build_posit"
-    "ion\030\006 \001(\0132\017.statsgate.Vec3\022\024\n\014build_hand"
-    "le\030\007 \001(\r\022*\n\021build_orientation\030\010 \001(\0132\017.st"
-    "atsgate.Quat\"u\n\013PoolPlanted\022\014\n\004tick\030\001 \001("
-    "\r\022\017\n\007teamnum\030\002 \001(\r\022!\n\010position\030\003 \001(\0132\017.s"
-    "tatsgate.Vec3\022$\n\013orientation\030\004 \001(\0132\017.sta"
-    "tsgate.Quat\"\312\001\n\013MagnetForce\022\014\n\004tick\030\001 \001("
-    "\r\022\024\n\014magnet_owner\030\002 \001(\004\022\023\n\013magnet_team\030\003"
-    " \001(\r\022\022\n\nmagnet_odf\030\004 \001(\t\022.\n\rmagnet_targe"
-    "t\030\005 \001(\0162\027.statsgate.MagnetTarget\022\025\n\rmagn"
-    "et_handle\030\006 \001(\r\022\023\n\013target_team\030\007 \001(\r\022\022\n\n"
-    "target_odf\030\010 \001(\t\"\373\003\n\tStatEvent\022,\n\013bullet"
-    "_init\030\001 \001(\0132\025.statsgate.BulletInitH\000\022*\n\n"
-    "bullet_hit\030\002 \001(\0132\024.statsgate.BulletHitH\000"
-    "\022.\n\014damage_dealt\030\003 \001(\0132\026.statsgate.Damag"
-    "eDealtH\000\022,\n\013update_tick\030\005 \001(\0132\025.statsgat"
-    "e.UpdateTickH\000\0222\n\016unit_destroyed\030\006 \001(\0132\030"
-    ".statsgate.UnitDestroyedH\000\022,\n\013unit_snipe"
-    "d\030\007 \001(\0132\025.statsgate.UnitSnipedH\000\0222\n\016pick"
-    "up_powerup\030\010 \001(\0132\030.statsgate.PickupPower"
-    "upH\000\022,\n\013build_event\030\t \001(\0132\025.statsgate.Bu"
-    "ildEventH\000\022.\n\014pool_planted\030\n \001(\0132\026.stats"
-    "gate.PoolPlantedH\000\022.\n\014magnet_force\030\013 \001(\013"
-    "2\026.statsgate.MagnetForceH\000B\014\n\nevent_type"
-    "J\004\010\004\020\005\"f\n\021ClientStatSession\022%\n\006header\030\001 "
-    "\001(\0132\025.statsgate.StatHeader\022*\n\014event_stre"
-    "am\030\002 \003(\0132\024.statsgate.StatEvent*L\n\004Race\022\024"
-    "\n\020RACE_UNSPECIFIED\020\000\022\r\n\tRACE_ISDF\020\001\022\016\n\nR"
-    "ACE_SCION\020\002\022\017\n\013RACE_HADEAN\020\003*\202\001\n\007Outcome"
-    "\022\027\n\023OUTCOME_UNSPECIFIED\020\000\022\026\n\021OUTCOME_TEA"
-    "M1_WIN\020\350\007\022\026\n\021OUTCOME_TEAM2_WIN\020\351\007\022\021\n\014OUT"
-    "COME_DRAW\020\352\007\022\033\n\026OUTCOME_GAME_CANCELLED\020\353"
-    "\007*\211\001\n\014RecorderType\022\035\n\031RECORDER_TYPE_UNSP"
-    "ECIFIED\020\000\022\036\n\032RECORDER_TYPE_FREESTANDING\020"
-    "\001\022\034\n\030RECORDER_TYPE_HOSTED_DLL\020\002\022\034\n\030RECOR"
-    "DER_TYPE_HOSTED_LUA\020\003*\215\001\n\013ScrapStatus\022\034\n"
-    "\030SCRAP_STATUS_UNSPECIFIED\020\000\022\026\n\022SCRAP_STA"
-    "TUS_GREEN\020\001\022\027\n\023SCRAP_STATUS_YELLOW\020\002\022\024\n\020"
-    "SCRAP_STATUS_RED\020\003\022\031\n\025SCRAP_STATUS_PARAL"
-    "LEL\020\004*\207\001\n\016BuildEventType\022 \n\034BUILD_EVENT_"
-    "TYPE_UNSPECIFIED\020\000\022\032\n\026BUILD_EVENT_TYPE_Q"
-    "UEUE\020\001\022\033\n\027BUILD_EVENT_TYPE_CANCEL\020\002\022\032\n\026B"
-    "UILD_EVENT_TYPE_BUILD\020\003*\201\001\n\014ProducerType"
-    "\022\035\n\031PRODUCER_TYPE_UNSPECIFIED\020\000\022\031\n\025PRODU"
-    "CER_TYPE_FACTORY\020\001\022\035\n\031PRODUCER_TYPE_CONS"
-    "TRUCTOR\020\002\022\030\n\024PRODUCER_TYPE_ARMORY\020\003*h\n\014M"
-    "agnetTarget\022\035\n\031MAGNET_TARGET_UNSPECIFIED"
-    "\020\000\022\035\n\031MAGNET_TARGET_GAME_OBJECT\020\001\022\032\n\026MAG"
-    "NET_TARGET_ORDNANCE\020\002b\010editionsp\350\007"
+    "\010\n\020\013\"\207\001\n\nBulletInit\022\014\n\004tick\030\001 \001(\r\022\017\n\007sho"
+    "oter\030\002 \001(\004\022\024\n\014ordnance_odf\030\003 \001(\t\022!\n\010posi"
+    "tion\030\004 \001(\0132\017.statsgate.Vec3\022!\n\010velocity\030"
+    "\005 \001(\0132\017.statsgate.Vec3\"\225\001\n\tBulletHit\022\014\n\004"
+    "tick\030\001 \001(\r\022\017\n\007shooter\030\002 \001(\004\022\024\n\014ordnance_"
+    "odf\030\003 \001(\t\022\016\n\006victim\030\004 \001(\004\022\022\n\nvictim_odf\030"
+    "\005 \001(\t\022\023\n\013shooter_odf\030\006 \001(\t\022\032\n\022distance_t"
+    "o_target\030\007 \001(\002\"\345\001\n\013DamageDealt\022\014\n\004tick\030\001"
+    " \001(\r\022\017\n\007shooter\030\002 \001(\004\022\024\n\014shooter_team\030\003 "
+    "\001(\005\022\023\n\013shooter_odf\030\004 \001(\t\022\026\n\016shooter_hand"
+    "le\030\n \001(\r\022\016\n\006victim\030\005 \001(\004\022\023\n\013victim_team\030"
+    "\006 \001(\005\022\022\n\nvictim_odf\030\007 \001(\t\022\025\n\rvictim_hand"
+    "le\030\013 \001(\r\022\024\n\014ordnance_odf\030\010 \001(\t\022\016\n\006amount"
+    "\030\t \001(\002\"\310\001\n\016PlayerControls\022\017\n\007braccel\030\001 \001"
+    "(\002\022\r\n\005steer\030\002 \001(\002\022\r\n\005pitch\030\003 \001(\002\022\016\n\006stra"
+    "fe\030\004 \001(\002\022\014\n\004jump\030\005 \001(\010\022\016\n\006deploy\030\006 \001(\010\022\r"
+    "\n\005eject\030\007 \001(\010\022\017\n\007abandon\030\010 \001(\010\022\014\n\004fire\030\t"
+    " \001(\010\022\014\n\004next\030\n \001(\010\022\014\n\004prev\030\013 \001(\010\022\017\n\007spec"
+    "ial\030\014 \001(\010\"\341\001\n\013PlayerState\022\016\n\006player\030\001 \001("
+    "\004\022!\n\010position\030\002 \001(\0132\017.statsgate.Vec3\022\r\n\005"
+    "speed\030\003 \001(\002\022\016\n\006health\030\004 \001(\002\022\014\n\004ammo\030\005 \001("
+    "\002\022\013\n\003odf\030\006 \001(\t\022\022\n\nhas_target\030\007 \001(\010\022$\n\013or"
+    "ientation\030\t \001(\0132\017.statsgate.Quat\022+\n\010cont"
+    "rols\030\n \001(\0132\031.statsgate.PlayerControls\"}\n"
+    "\007AIState\022\013\n\003odf\030\001 \001(\t\022!\n\010position\030\002 \001(\0132"
+    "\017.statsgate.Vec3\022$\n\013orientation\030\003 \001(\0132\017."
+    "statsgate.Quat\022\016\n\006health\030\004 \001(\002\022\014\n\004ammo\030\005"
+    " \001(\002\"\222\001\n\rResourceState\022\025\n\rcurrent_scrap\030"
+    "\001 \001(\r\022\021\n\tmax_scrap\030\002 \001(\r\022,\n\014scrap_status"
+    "\030\003 \001(\0162\026.statsgate.ScrapStatus\022\022\n\npool_c"
+    "ount\030\004 \001(\r\022\025\n\rupgrade_count\030\005 \001(\r\"\251\001\n\nUp"
+    "dateTick\022\014\n\004tick\030\001 \001(\r\022\'\n\007players\030\002 \003(\0132"
+    "\026.statsgate.PlayerState\0221\n\017team1_resourc"
+    "es\030\003 \001(\0132\030.statsgate.ResourceState\0221\n\017te"
+    "am2_resources\030\004 \001(\0132\030.statsgate.Resource"
+    "State\"\275\001\n\rUnitDestroyed\022\014\n\004tick\030\001 \001(\r\022\016\n"
+    "\006killer\030\002 \001(\004\022\023\n\013killer_team\030\003 \001(\r\022\022\n\nki"
+    "ller_odf\030\004 \001(\t\022\025\n\rkiller_handle\030\010 \001(\r\022\016\n"
+    "\006victim\030\005 \001(\004\022\023\n\013victim_team\030\006 \001(\r\022\022\n\nvi"
+    "ctim_odf\030\007 \001(\t\022\025\n\rvictim_handle\030\t \001(\r\"\217\001"
+    "\n\nUnitSniped\022\014\n\004tick\030\001 \001(\r\022\017\n\007shooter\030\002 "
+    "\001(\004\022\024\n\014shooter_team\030\003 \001(\r\022\023\n\013shooter_odf"
+    "\030\004 \001(\t\022\016\n\006victim\030\005 \001(\004\022\023\n\013victim_team\030\006 "
+    "\001(\r\022\022\n\nvictim_odf\030\007 \001(\t\"\201\001\n\rPickupPoweru"
+    "p\022\014\n\004tick\030\001 \001(\r\022\016\n\006picker\030\002 \001(\004\022\023\n\013picke"
+    "r_team\030\003 \001(\r\022\022\n\npicker_odf\030\004 \001(\t\022\024\n\014powe"
+    "rup_team\030\005 \001(\r\022\023\n\013powerup_odf\030\006 \001(\t\"\375\001\n\n"
+    "BuildEvent\022\014\n\004tick\030\001 \001(\r\022\'\n\004type\030\002 \001(\0162\031"
+    ".statsgate.BuildEventType\022)\n\010producer\030\003 "
+    "\001(\0162\027.statsgate.ProducerType\022\017\n\007teamnum\030"
+    "\004 \001(\r\022\021\n\tbuild_odf\030\005 \001(\t\022\'\n\016build_positi"
+    "on\030\006 \001(\0132\017.statsgate.Vec3\022\024\n\014build_handl"
+    "e\030\007 \001(\r\022*\n\021build_orientation\030\010 \001(\0132\017.sta"
+    "tsgate.Quat\"u\n\013PoolPlanted\022\014\n\004tick\030\001 \001(\r"
+    "\022\017\n\007teamnum\030\002 \001(\r\022!\n\010position\030\003 \001(\0132\017.st"
+    "atsgate.Vec3\022$\n\013orientation\030\004 \001(\0132\017.stat"
+    "sgate.Quat\"\312\001\n\013MagnetForce\022\014\n\004tick\030\001 \001(\r"
+    "\022\024\n\014magnet_owner\030\002 \001(\004\022\023\n\013magnet_team\030\003 "
+    "\001(\r\022\022\n\nmagnet_odf\030\004 \001(\t\022.\n\rmagnet_target"
+    "\030\005 \001(\0162\027.statsgate.MagnetTarget\022\025\n\rmagne"
+    "t_handle\030\006 \001(\r\022\023\n\013target_team\030\007 \001(\r\022\022\n\nt"
+    "arget_odf\030\010 \001(\t\"\373\003\n\tStatEvent\022,\n\013bullet_"
+    "init\030\001 \001(\0132\025.statsgate.BulletInitH\000\022*\n\nb"
+    "ullet_hit\030\002 \001(\0132\024.statsgate.BulletHitH\000\022"
+    ".\n\014damage_dealt\030\003 \001(\0132\026.statsgate.Damage"
+    "DealtH\000\022,\n\013update_tick\030\005 \001(\0132\025.statsgate"
+    ".UpdateTickH\000\0222\n\016unit_destroyed\030\006 \001(\0132\030."
+    "statsgate.UnitDestroyedH\000\022,\n\013unit_sniped"
+    "\030\007 \001(\0132\025.statsgate.UnitSnipedH\000\0222\n\016picku"
+    "p_powerup\030\010 \001(\0132\030.statsgate.PickupPoweru"
+    "pH\000\022,\n\013build_event\030\t \001(\0132\025.statsgate.Bui"
+    "ldEventH\000\022.\n\014pool_planted\030\n \001(\0132\026.statsg"
+    "ate.PoolPlantedH\000\022.\n\014magnet_force\030\013 \001(\0132"
+    "\026.statsgate.MagnetForceH\000B\014\n\nevent_typeJ"
+    "\004\010\004\020\005\"f\n\021ClientStatSession\022%\n\006header\030\001 \001"
+    "(\0132\025.statsgate.StatHeader\022*\n\014event_strea"
+    "m\030\002 \003(\0132\024.statsgate.StatEvent*L\n\004Race\022\024\n"
+    "\020RACE_UNSPECIFIED\020\000\022\r\n\tRACE_ISDF\020\001\022\016\n\nRA"
+    "CE_SCION\020\002\022\017\n\013RACE_HADEAN\020\003*\202\001\n\007Outcome\022"
+    "\027\n\023OUTCOME_UNSPECIFIED\020\000\022\026\n\021OUTCOME_TEAM"
+    "1_WIN\020\350\007\022\026\n\021OUTCOME_TEAM2_WIN\020\351\007\022\021\n\014OUTC"
+    "OME_DRAW\020\352\007\022\033\n\026OUTCOME_GAME_CANCELLED\020\353\007"
+    "*\211\001\n\014RecorderType\022\035\n\031RECORDER_TYPE_UNSPE"
+    "CIFIED\020\000\022\036\n\032RECORDER_TYPE_FREESTANDING\020\001"
+    "\022\034\n\030RECORDER_TYPE_HOSTED_DLL\020\002\022\034\n\030RECORD"
+    "ER_TYPE_HOSTED_LUA\020\003*\215\001\n\013ScrapStatus\022\034\n\030"
+    "SCRAP_STATUS_UNSPECIFIED\020\000\022\026\n\022SCRAP_STAT"
+    "US_GREEN\020\001\022\027\n\023SCRAP_STATUS_YELLOW\020\002\022\024\n\020S"
+    "CRAP_STATUS_RED\020\003\022\031\n\025SCRAP_STATUS_PARALL"
+    "EL\020\004*\207\001\n\016BuildEventType\022 \n\034BUILD_EVENT_T"
+    "YPE_UNSPECIFIED\020\000\022\032\n\026BUILD_EVENT_TYPE_QU"
+    "EUE\020\001\022\033\n\027BUILD_EVENT_TYPE_CANCEL\020\002\022\032\n\026BU"
+    "ILD_EVENT_TYPE_BUILD\020\003*\201\001\n\014ProducerType\022"
+    "\035\n\031PRODUCER_TYPE_UNSPECIFIED\020\000\022\031\n\025PRODUC"
+    "ER_TYPE_FACTORY\020\001\022\035\n\031PRODUCER_TYPE_CONST"
+    "RUCTOR\020\002\022\030\n\024PRODUCER_TYPE_ARMORY\020\003*h\n\014Ma"
+    "gnetTarget\022\035\n\031MAGNET_TARGET_UNSPECIFIED\020"
+    "\000\022\035\n\031MAGNET_TARGET_GAME_OBJECT\020\001\022\032\n\026MAGN"
+    "ET_TARGET_ORDNANCE\020\002b\010editionsp\350\007"
 };
 static const ::_pbi::DescriptorTable* PROTOBUF_NONNULL const
     descriptor_table_statsgate_2eproto_deps[1] = {
@@ -1117,13 +1199,13 @@ static ::absl::once_flag descriptor_table_statsgate_2eproto_once;
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_statsgate_2eproto = {
     false,
     false,
-    4434,
+    4753,
     descriptor_table_protodef_statsgate_2eproto,
     "statsgate.proto",
     &descriptor_table_statsgate_2eproto_once,
     descriptor_table_statsgate_2eproto_deps,
     1,
-    19,
+    20,
     schemas,
     file_default_instances,
     TableStruct_statsgate_2eproto::offsets,
@@ -2878,6 +2960,13 @@ BulletInit::BulletInit(
   _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
       from._internal_metadata_);
   new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
+  ::uint32_t cached_has_bits = _impl_._has_bits_[0];
+  _impl_.position_ = (CheckHasBit(cached_has_bits, 0x00000002U))
+                ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.position_)
+                : nullptr;
+  _impl_.velocity_ = (CheckHasBit(cached_has_bits, 0x00000004U))
+                ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.velocity_)
+                : nullptr;
   ::memcpy(reinterpret_cast<char*>(&_impl_) +
                offsetof(Impl_, shooter_),
            reinterpret_cast<const char*>(&from._impl_) +
@@ -2897,10 +2986,10 @@ PROTOBUF_NDEBUG_INLINE BulletInit::Impl_::Impl_(
 inline void BulletInit::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
   new (&_impl_) Impl_(internal_visibility(), arena);
   ::memset(reinterpret_cast<char*>(&_impl_) +
-               offsetof(Impl_, shooter_),
+               offsetof(Impl_, position_),
            0,
            offsetof(Impl_, tick_) -
-               offsetof(Impl_, shooter_) +
+               offsetof(Impl_, position_) +
                sizeof(Impl_::tick_));
 }
 BulletInit::~BulletInit() {
@@ -2915,6 +3004,8 @@ inline void BulletInit::SharedDtor(MessageLite& self) {
   this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
   ABSL_DCHECK(this_.GetArena() == nullptr);
   this_._impl_.ordnance_odf_.Destroy();
+  delete this_._impl_.position_;
+  delete this_._impl_.velocity_;
   this_._impl_.~Impl_();
 }
 
@@ -2961,18 +3052,18 @@ BulletInit::GetClassData() const {
   return BulletInit_class_data_.base();
 }
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<2, 3, 0, 41, 2>
+const ::_pbi::TcParseTable<3, 5, 2, 41, 2>
 BulletInit::_table_ = {
   {
     PROTOBUF_FIELD_OFFSET(BulletInit, _impl_._has_bits_),
     0, // no _extensions_
-    3, 24,  // max_field_number, fast_idx_mask
+    5, 56,  // max_field_number, fast_idx_mask
     offsetof(decltype(_table_), field_lookup_table),
-    4294967288,  // skipmap
+    4294967264,  // skipmap
     offsetof(decltype(_table_), field_entries),
-    3,  // num_field_entries
-    0,  // num_aux_entries
-    offsetof(decltype(_table_), field_names),  // no aux_entries
+    5,  // num_field_entries
+    2,  // num_aux_entries
+    offsetof(decltype(_table_), aux_entries),
     BulletInit_class_data_.base(),
     nullptr,  // post_loop_handler
     ::_pbi::TcParser::GenericFallback,  // fallback
@@ -2982,28 +3073,45 @@ BulletInit::_table_ = {
   }, {{
     {::_pbi::TcParser::MiniParse, {}},
     // uint32 tick = 1;
-    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(BulletInit, _impl_.tick_), 2>(),
-     {8, 2, 0,
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(BulletInit, _impl_.tick_), 4>(),
+     {8, 4, 0,
       PROTOBUF_FIELD_OFFSET(BulletInit, _impl_.tick_)}},
     // uint64 shooter = 2;
-    {::_pbi::TcParser::SingularVarintNoZag1<::uint64_t, offsetof(BulletInit, _impl_.shooter_), 1>(),
-     {16, 1, 0,
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint64_t, offsetof(BulletInit, _impl_.shooter_), 3>(),
+     {16, 3, 0,
       PROTOBUF_FIELD_OFFSET(BulletInit, _impl_.shooter_)}},
     // string ordnance_odf = 3;
     {::_pbi::TcParser::FastUS1,
      {26, 0, 0,
       PROTOBUF_FIELD_OFFSET(BulletInit, _impl_.ordnance_odf_)}},
+    // .statsgate.Vec3 position = 4;
+    {::_pbi::TcParser::FastMtS1,
+     {34, 1, 0,
+      PROTOBUF_FIELD_OFFSET(BulletInit, _impl_.position_)}},
+    // .statsgate.Vec3 velocity = 5;
+    {::_pbi::TcParser::FastMtS1,
+     {42, 2, 1,
+      PROTOBUF_FIELD_OFFSET(BulletInit, _impl_.velocity_)}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
   }}, {{
     65535, 65535
   }}, {{
     // uint32 tick = 1;
-    {PROTOBUF_FIELD_OFFSET(BulletInit, _impl_.tick_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kUInt32)},
+    {PROTOBUF_FIELD_OFFSET(BulletInit, _impl_.tick_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kUInt32)},
     // uint64 shooter = 2;
-    {PROTOBUF_FIELD_OFFSET(BulletInit, _impl_.shooter_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kUInt64)},
+    {PROTOBUF_FIELD_OFFSET(BulletInit, _impl_.shooter_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kUInt64)},
     // string ordnance_odf = 3;
     {PROTOBUF_FIELD_OFFSET(BulletInit, _impl_.ordnance_odf_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+    // .statsgate.Vec3 position = 4;
+    {PROTOBUF_FIELD_OFFSET(BulletInit, _impl_.position_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    // .statsgate.Vec3 velocity = 5;
+    {PROTOBUF_FIELD_OFFSET(BulletInit, _impl_.velocity_), _Internal::kHasBitsOffset + 2, 1, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
   }},
-  // no aux_entries
+  {{
+      {::_pbi::TcParser::GetTable<::statsgate::Vec3>()},
+      {::_pbi::TcParser::GetTable<::statsgate::Vec3>()},
+  }},
   {{
     "\24\0\0\14\0\0\0\0"
     "statsgate.BulletInit"
@@ -3018,10 +3126,20 @@ PROTOBUF_NOINLINE void BulletInit::Clear() {
   (void) cached_has_bits;
 
   cached_has_bits = _impl_._has_bits_[0];
-  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
-    _impl_.ordnance_odf_.ClearNonDefaultToEmpty();
+  if (BatchCheckHasBit(cached_has_bits, 0x00000007U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      _impl_.ordnance_odf_.ClearNonDefaultToEmpty();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      ABSL_DCHECK(_impl_.position_ != nullptr);
+      _impl_.position_->Clear();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      ABSL_DCHECK(_impl_.velocity_ != nullptr);
+      _impl_.velocity_->Clear();
+    }
   }
-  if (BatchCheckHasBit(cached_has_bits, 0x00000006U)) {
+  if (BatchCheckHasBit(cached_has_bits, 0x00000018U)) {
     ::memset(&_impl_.shooter_, 0, static_cast<::size_t>(
         reinterpret_cast<char*>(&_impl_.tick_) -
         reinterpret_cast<char*>(&_impl_.shooter_)) + sizeof(_impl_.tick_));
@@ -3050,14 +3168,14 @@ PROTOBUF_NOINLINE void BulletInit::Clear() {
 
   cached_has_bits = this_._impl_._has_bits_[0];
   // uint32 tick = 1;
-  if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+  if (CheckHasBit(cached_has_bits, 0x00000010U)) {
     target = stream->EnsureSpace(target);
     target = ::_pbi::WireFormatLite::WriteUInt32ToArray(
         1, this_._internal_tick(), target);
   }
 
   // uint64 shooter = 2;
-  if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+  if (CheckHasBit(cached_has_bits, 0x00000008U)) {
     target = stream->EnsureSpace(target);
     target = ::_pbi::WireFormatLite::WriteUInt64ToArray(
         2, this_._internal_shooter(), target);
@@ -3069,6 +3187,20 @@ PROTOBUF_NOINLINE void BulletInit::Clear() {
     ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
         _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "statsgate.BulletInit.ordnance_odf");
     target = stream->WriteStringMaybeAliased(3, _s, target);
+  }
+
+  // .statsgate.Vec3 position = 4;
+  if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+        4, *this_._impl_.position_, this_._impl_.position_->GetCachedSize(), target,
+        stream);
+  }
+
+  // .statsgate.Vec3 velocity = 5;
+  if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+        5, *this_._impl_.velocity_, this_._impl_.velocity_->GetCachedSize(), target,
+        stream);
   }
 
   if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
@@ -3096,19 +3228,29 @@ PROTOBUF_NOINLINE void BulletInit::Clear() {
 
   ::_pbi::Prefetch5LinesFrom7Lines(&this_);
   cached_has_bits = this_._impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0x00000007U)) {
+  if (BatchCheckHasBit(cached_has_bits, 0x0000001fU)) {
     // string ordnance_odf = 3;
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                       this_._internal_ordnance_odf());
     }
-    // uint64 shooter = 2;
+    // .statsgate.Vec3 position = 4;
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      total_size += 1 +
+                    ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.position_);
+    }
+    // .statsgate.Vec3 velocity = 5;
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      total_size += 1 +
+                    ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.velocity_);
+    }
+    // uint64 shooter = 2;
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
       total_size += ::_pbi::WireFormatLite::UInt64SizePlusOne(
           this_._internal_shooter());
     }
     // uint32 tick = 1;
-    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
       total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(
           this_._internal_tick());
     }
@@ -3125,20 +3267,37 @@ void BulletInit::MergeImpl(::google::protobuf::MessageLite& to_msg,
   if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
     from.CheckHasBitConsistency();
   }
+  ::google::protobuf::Arena* arena = _this->GetArena();
   // @@protoc_insertion_point(class_specific_merge_from_start:statsgate.BulletInit)
   ABSL_DCHECK_NE(&from, _this);
   ::uint32_t cached_has_bits = 0;
   (void)cached_has_bits;
 
   cached_has_bits = from._impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0x00000007U)) {
+  if (BatchCheckHasBit(cached_has_bits, 0x0000001fU)) {
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       _this->_internal_set_ordnance_odf(from._internal_ordnance_odf());
     }
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
-      _this->_impl_.shooter_ = from._impl_.shooter_;
+      ABSL_DCHECK(from._impl_.position_ != nullptr);
+      if (_this->_impl_.position_ == nullptr) {
+        _this->_impl_.position_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.position_);
+      } else {
+        _this->_impl_.position_->MergeFrom(*from._impl_.position_);
+      }
     }
     if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      ABSL_DCHECK(from._impl_.velocity_ != nullptr);
+      if (_this->_impl_.velocity_ == nullptr) {
+        _this->_impl_.velocity_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.velocity_);
+      } else {
+        _this->_impl_.velocity_->MergeFrom(*from._impl_.velocity_);
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      _this->_impl_.shooter_ = from._impl_.shooter_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
       _this->_impl_.tick_ = from._impl_.tick_;
     }
   }
@@ -3165,9 +3324,9 @@ void BulletInit::InternalSwap(BulletInit* PROTOBUF_RESTRICT PROTOBUF_NONNULL oth
   ::google::protobuf::internal::memswap<
       PROTOBUF_FIELD_OFFSET(BulletInit, _impl_.tick_)
       + sizeof(BulletInit::_impl_.tick_)
-      - PROTOBUF_FIELD_OFFSET(BulletInit, _impl_.shooter_)>(
-          reinterpret_cast<char*>(&_impl_.shooter_),
-          reinterpret_cast<char*>(&other->_impl_.shooter_));
+      - PROTOBUF_FIELD_OFFSET(BulletInit, _impl_.position_)>(
+          reinterpret_cast<char*>(&_impl_.position_),
+          reinterpret_cast<char*>(&other->_impl_.position_));
 }
 
 ::google::protobuf::Metadata BulletInit::GetMetadata() const {
@@ -4142,6 +4301,448 @@ void DamageDealt::InternalSwap(DamageDealt* PROTOBUF_RESTRICT PROTOBUF_NONNULL o
 }
 // ===================================================================
 
+class PlayerControls::_Internal {
+ public:
+  using HasBits =
+      decltype(::std::declval<PlayerControls>()._impl_._has_bits_);
+  static constexpr ::int32_t kHasBitsOffset =
+      8 * PROTOBUF_FIELD_OFFSET(PlayerControls, _impl_._has_bits_);
+};
+
+PlayerControls::PlayerControls(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, PlayerControls_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:statsgate.PlayerControls)
+}
+PlayerControls::PlayerControls(
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const PlayerControls& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, PlayerControls_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(from._impl_) {
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+}
+PROTOBUF_NDEBUG_INLINE PlayerControls::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+      : _cached_size_{0} {}
+
+inline void PlayerControls::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+  ::memset(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, braccel_),
+           0,
+           offsetof(Impl_, special_) -
+               offsetof(Impl_, braccel_) +
+               sizeof(Impl_::special_));
+}
+PlayerControls::~PlayerControls() {
+  // @@protoc_insertion_point(destructor:statsgate.PlayerControls)
+  SharedDtor(*this);
+}
+inline void PlayerControls::SharedDtor(MessageLite& self) {
+  PlayerControls& this_ = static_cast<PlayerControls&>(self);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  this_._impl_.~Impl_();
+}
+
+inline void* PROTOBUF_NONNULL PlayerControls::PlacementNew_(
+    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
+  return ::new (mem) PlayerControls(arena);
+}
+constexpr auto PlayerControls::InternalNewImpl_() {
+  return ::google::protobuf::internal::MessageCreator::ZeroInit(sizeof(PlayerControls),
+                                            alignof(PlayerControls));
+}
+constexpr auto PlayerControls::InternalGenerateClassData_() {
+  return ::google::protobuf::internal::ClassDataFull{
+      ::google::protobuf::internal::ClassData{
+          &_PlayerControls_default_instance_._instance,
+          &_table_.header,
+          nullptr,  // OnDemandRegisterArenaDtor
+          nullptr,  // IsInitialized
+          &PlayerControls::MergeImpl,
+          ::google::protobuf::Message::GetNewImpl<PlayerControls>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+          &PlayerControls::SharedDtor,
+          ::google::protobuf::Message::GetClearImpl<PlayerControls>(), &PlayerControls::ByteSizeLong,
+              &PlayerControls::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          PROTOBUF_FIELD_OFFSET(PlayerControls, _impl_._cached_size_),
+          false,
+      },
+      &PlayerControls::kDescriptorMethods,
+      &descriptor_table_statsgate_2eproto,
+      nullptr,  // tracker
+  };
+}
+
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const
+    ::google::protobuf::internal::ClassDataFull PlayerControls_class_data_ =
+        PlayerControls::InternalGenerateClassData_();
+
+PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+PlayerControls::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&PlayerControls_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(PlayerControls_class_data_.tc_table);
+  return PlayerControls_class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<4, 12, 0, 0, 2>
+PlayerControls::_table_ = {
+  {
+    PROTOBUF_FIELD_OFFSET(PlayerControls, _impl_._has_bits_),
+    0, // no _extensions_
+    12, 120,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4294963200,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    12,  // num_field_entries
+    0,  // num_aux_entries
+    offsetof(decltype(_table_), field_names),  // no aux_entries
+    PlayerControls_class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::statsgate::PlayerControls>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    {::_pbi::TcParser::MiniParse, {}},
+    // float braccel = 1;
+    {::_pbi::TcParser::FastF32S1,
+     {13, 0, 0,
+      PROTOBUF_FIELD_OFFSET(PlayerControls, _impl_.braccel_)}},
+    // float steer = 2;
+    {::_pbi::TcParser::FastF32S1,
+     {21, 1, 0,
+      PROTOBUF_FIELD_OFFSET(PlayerControls, _impl_.steer_)}},
+    // float pitch = 3;
+    {::_pbi::TcParser::FastF32S1,
+     {29, 2, 0,
+      PROTOBUF_FIELD_OFFSET(PlayerControls, _impl_.pitch_)}},
+    // float strafe = 4;
+    {::_pbi::TcParser::FastF32S1,
+     {37, 3, 0,
+      PROTOBUF_FIELD_OFFSET(PlayerControls, _impl_.strafe_)}},
+    // bool jump = 5;
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(PlayerControls, _impl_.jump_), 4>(),
+     {40, 4, 0,
+      PROTOBUF_FIELD_OFFSET(PlayerControls, _impl_.jump_)}},
+    // bool deploy = 6;
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(PlayerControls, _impl_.deploy_), 5>(),
+     {48, 5, 0,
+      PROTOBUF_FIELD_OFFSET(PlayerControls, _impl_.deploy_)}},
+    // bool eject = 7;
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(PlayerControls, _impl_.eject_), 6>(),
+     {56, 6, 0,
+      PROTOBUF_FIELD_OFFSET(PlayerControls, _impl_.eject_)}},
+    // bool abandon = 8;
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(PlayerControls, _impl_.abandon_), 7>(),
+     {64, 7, 0,
+      PROTOBUF_FIELD_OFFSET(PlayerControls, _impl_.abandon_)}},
+    // bool fire = 9;
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(PlayerControls, _impl_.fire_), 8>(),
+     {72, 8, 0,
+      PROTOBUF_FIELD_OFFSET(PlayerControls, _impl_.fire_)}},
+    // bool next = 10;
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(PlayerControls, _impl_.next_), 9>(),
+     {80, 9, 0,
+      PROTOBUF_FIELD_OFFSET(PlayerControls, _impl_.next_)}},
+    // bool prev = 11;
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(PlayerControls, _impl_.prev_), 10>(),
+     {88, 10, 0,
+      PROTOBUF_FIELD_OFFSET(PlayerControls, _impl_.prev_)}},
+    // bool special = 12;
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(PlayerControls, _impl_.special_), 11>(),
+     {96, 11, 0,
+      PROTOBUF_FIELD_OFFSET(PlayerControls, _impl_.special_)}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+  }}, {{
+    65535, 65535
+  }}, {{
+    // float braccel = 1;
+    {PROTOBUF_FIELD_OFFSET(PlayerControls, _impl_.braccel_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float steer = 2;
+    {PROTOBUF_FIELD_OFFSET(PlayerControls, _impl_.steer_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float pitch = 3;
+    {PROTOBUF_FIELD_OFFSET(PlayerControls, _impl_.pitch_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float strafe = 4;
+    {PROTOBUF_FIELD_OFFSET(PlayerControls, _impl_.strafe_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // bool jump = 5;
+    {PROTOBUF_FIELD_OFFSET(PlayerControls, _impl_.jump_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // bool deploy = 6;
+    {PROTOBUF_FIELD_OFFSET(PlayerControls, _impl_.deploy_), _Internal::kHasBitsOffset + 5, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // bool eject = 7;
+    {PROTOBUF_FIELD_OFFSET(PlayerControls, _impl_.eject_), _Internal::kHasBitsOffset + 6, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // bool abandon = 8;
+    {PROTOBUF_FIELD_OFFSET(PlayerControls, _impl_.abandon_), _Internal::kHasBitsOffset + 7, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // bool fire = 9;
+    {PROTOBUF_FIELD_OFFSET(PlayerControls, _impl_.fire_), _Internal::kHasBitsOffset + 8, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // bool next = 10;
+    {PROTOBUF_FIELD_OFFSET(PlayerControls, _impl_.next_), _Internal::kHasBitsOffset + 9, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // bool prev = 11;
+    {PROTOBUF_FIELD_OFFSET(PlayerControls, _impl_.prev_), _Internal::kHasBitsOffset + 10, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // bool special = 12;
+    {PROTOBUF_FIELD_OFFSET(PlayerControls, _impl_.special_), _Internal::kHasBitsOffset + 11, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+  }},
+  // no aux_entries
+  {{
+  }},
+};
+PROTOBUF_NOINLINE void PlayerControls::Clear() {
+// @@protoc_insertion_point(message_clear_start:statsgate.PlayerControls)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x000000ffU)) {
+    ::memset(&_impl_.braccel_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.abandon_) -
+        reinterpret_cast<char*>(&_impl_.braccel_)) + sizeof(_impl_.abandon_));
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x00000f00U)) {
+    ::memset(&_impl_.fire_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.special_) -
+        reinterpret_cast<char*>(&_impl_.fire_)) + sizeof(_impl_.special_));
+  }
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::uint8_t* PROTOBUF_NONNULL PlayerControls::_InternalSerialize(
+    const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
+  const PlayerControls& this_ = static_cast<const PlayerControls&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::uint8_t* PROTOBUF_NONNULL PlayerControls::_InternalSerialize(
+    ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+  const PlayerControls& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(serialize_to_array_start:statsgate.PlayerControls)
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  // float braccel = 1;
+  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        1, this_._internal_braccel(), target);
+  }
+
+  // float steer = 2;
+  if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        2, this_._internal_steer(), target);
+  }
+
+  // float pitch = 3;
+  if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        3, this_._internal_pitch(), target);
+  }
+
+  // float strafe = 4;
+  if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        4, this_._internal_strafe(), target);
+  }
+
+  // bool jump = 5;
+  if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteBoolToArray(
+        5, this_._internal_jump(), target);
+  }
+
+  // bool deploy = 6;
+  if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteBoolToArray(
+        6, this_._internal_deploy(), target);
+  }
+
+  // bool eject = 7;
+  if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteBoolToArray(
+        7, this_._internal_eject(), target);
+  }
+
+  // bool abandon = 8;
+  if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteBoolToArray(
+        8, this_._internal_abandon(), target);
+  }
+
+  // bool fire = 9;
+  if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteBoolToArray(
+        9, this_._internal_fire(), target);
+  }
+
+  // bool next = 10;
+  if (CheckHasBit(cached_has_bits, 0x00000200U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteBoolToArray(
+        10, this_._internal_next(), target);
+  }
+
+  // bool prev = 11;
+  if (CheckHasBit(cached_has_bits, 0x00000400U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteBoolToArray(
+        11, this_._internal_prev(), target);
+  }
+
+  // bool special = 12;
+  if (CheckHasBit(cached_has_bits, 0x00000800U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteBoolToArray(
+        12, this_._internal_special(), target);
+  }
+
+  if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+    target =
+        ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+            this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:statsgate.PlayerControls)
+  return target;
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::size_t PlayerControls::ByteSizeLong(const MessageLite& base) {
+  const PlayerControls& this_ = static_cast<const PlayerControls&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::size_t PlayerControls::ByteSizeLong() const {
+  const PlayerControls& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  // @@protoc_insertion_point(message_byte_size_start:statsgate.PlayerControls)
+  ::size_t total_size = 0;
+
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void)cached_has_bits;
+
+  ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+  cached_has_bits = this_._impl_._has_bits_[0];
+  total_size += ::absl::popcount(0x0000000fU & cached_has_bits) * 5;
+  total_size += ::absl::popcount(0x00000ff0U & cached_has_bits) * 2;
+  return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                             &this_._impl_._cached_size_);
+}
+
+void PlayerControls::MergeImpl(::google::protobuf::MessageLite& to_msg,
+                            const ::google::protobuf::MessageLite& from_msg) {
+   auto* const _this =
+      static_cast<PlayerControls*>(&to_msg);
+  auto& from = static_cast<const PlayerControls&>(from_msg);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    from.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(class_specific_merge_from_start:statsgate.PlayerControls)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x000000ffU)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      _this->_impl_.braccel_ = from._impl_.braccel_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      _this->_impl_.steer_ = from._impl_.steer_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      _this->_impl_.pitch_ = from._impl_.pitch_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      _this->_impl_.strafe_ = from._impl_.strafe_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+      _this->_impl_.jump_ = from._impl_.jump_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+      _this->_impl_.deploy_ = from._impl_.deploy_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+      _this->_impl_.eject_ = from._impl_.eject_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+      _this->_impl_.abandon_ = from._impl_.abandon_;
+    }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x00000f00U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+      _this->_impl_.fire_ = from._impl_.fire_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000200U)) {
+      _this->_impl_.next_ = from._impl_.next_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000400U)) {
+      _this->_impl_.prev_ = from._impl_.prev_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000800U)) {
+      _this->_impl_.special_ = from._impl_.special_;
+    }
+  }
+  _this->_impl_._has_bits_[0] |= cached_has_bits;
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+}
+
+void PlayerControls::CopyFrom(const PlayerControls& from) {
+  // @@protoc_insertion_point(class_specific_copy_from_start:statsgate.PlayerControls)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void PlayerControls::InternalSwap(PlayerControls* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
+  using ::std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  ::google::protobuf::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(PlayerControls, _impl_.special_)
+      + sizeof(PlayerControls::_impl_.special_)
+      - PROTOBUF_FIELD_OFFSET(PlayerControls, _impl_.braccel_)>(
+          reinterpret_cast<char*>(&_impl_.braccel_),
+          reinterpret_cast<char*>(&other->_impl_.braccel_));
+}
+
+::google::protobuf::Metadata PlayerControls::GetMetadata() const {
+  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
+}
+// ===================================================================
+
 class PlayerState::_Internal {
  public:
   using HasBits =
@@ -4187,6 +4788,9 @@ PlayerState::PlayerState(
   _impl_.orientation_ = (CheckHasBit(cached_has_bits, 0x00000004U))
                 ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.orientation_)
                 : nullptr;
+  _impl_.controls_ = (CheckHasBit(cached_has_bits, 0x00000008U))
+                ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.controls_)
+                : nullptr;
   ::memcpy(reinterpret_cast<char*>(&_impl_) +
                offsetof(Impl_, player_),
            reinterpret_cast<const char*>(&from._impl_) +
@@ -4226,6 +4830,7 @@ inline void PlayerState::SharedDtor(MessageLite& self) {
   this_._impl_.odf_.Destroy();
   delete this_._impl_.position_;
   delete this_._impl_.orientation_;
+  delete this_._impl_.controls_;
   this_._impl_.~Impl_();
 }
 
@@ -4272,17 +4877,17 @@ PlayerState::GetClassData() const {
   return PlayerState_class_data_.base();
 }
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<4, 8, 2, 41, 2>
+const ::_pbi::TcParseTable<4, 9, 3, 41, 2>
 PlayerState::_table_ = {
   {
     PROTOBUF_FIELD_OFFSET(PlayerState, _impl_._has_bits_),
     0, // no _extensions_
-    9, 120,  // max_field_number, fast_idx_mask
+    10, 120,  // max_field_number, fast_idx_mask
     offsetof(decltype(_table_), field_lookup_table),
-    4294966912,  // skipmap
+    4294966400,  // skipmap
     offsetof(decltype(_table_), field_entries),
-    8,  // num_field_entries
-    2,  // num_aux_entries
+    9,  // num_field_entries
+    3,  // num_aux_entries
     offsetof(decltype(_table_), aux_entries),
     PlayerState_class_data_.base(),
     nullptr,  // post_loop_handler
@@ -4293,8 +4898,8 @@ PlayerState::_table_ = {
   }, {{
     {::_pbi::TcParser::MiniParse, {}},
     // uint64 player = 1;
-    {::_pbi::TcParser::SingularVarintNoZag1<::uint64_t, offsetof(PlayerState, _impl_.player_), 3>(),
-     {8, 3, 0,
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint64_t, offsetof(PlayerState, _impl_.player_), 4>(),
+     {8, 4, 0,
       PROTOBUF_FIELD_OFFSET(PlayerState, _impl_.player_)}},
     // .statsgate.Vec3 position = 2;
     {::_pbi::TcParser::FastMtS1,
@@ -4302,30 +4907,33 @@ PlayerState::_table_ = {
       PROTOBUF_FIELD_OFFSET(PlayerState, _impl_.position_)}},
     // float speed = 3;
     {::_pbi::TcParser::FastF32S1,
-     {29, 4, 0,
+     {29, 5, 0,
       PROTOBUF_FIELD_OFFSET(PlayerState, _impl_.speed_)}},
     // float health = 4;
     {::_pbi::TcParser::FastF32S1,
-     {37, 5, 0,
+     {37, 6, 0,
       PROTOBUF_FIELD_OFFSET(PlayerState, _impl_.health_)}},
     // float ammo = 5;
     {::_pbi::TcParser::FastF32S1,
-     {45, 6, 0,
+     {45, 7, 0,
       PROTOBUF_FIELD_OFFSET(PlayerState, _impl_.ammo_)}},
     // string odf = 6;
     {::_pbi::TcParser::FastUS1,
      {50, 0, 0,
       PROTOBUF_FIELD_OFFSET(PlayerState, _impl_.odf_)}},
     // bool has_target = 7;
-    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(PlayerState, _impl_.has_target_), 7>(),
-     {56, 7, 0,
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(PlayerState, _impl_.has_target_), 8>(),
+     {56, 8, 0,
       PROTOBUF_FIELD_OFFSET(PlayerState, _impl_.has_target_)}},
     {::_pbi::TcParser::MiniParse, {}},
     // .statsgate.Quat orientation = 9;
     {::_pbi::TcParser::FastMtS1,
      {74, 2, 1,
       PROTOBUF_FIELD_OFFSET(PlayerState, _impl_.orientation_)}},
-    {::_pbi::TcParser::MiniParse, {}},
+    // .statsgate.PlayerControls controls = 10;
+    {::_pbi::TcParser::FastMtS1,
+     {82, 3, 2,
+      PROTOBUF_FIELD_OFFSET(PlayerState, _impl_.controls_)}},
     {::_pbi::TcParser::MiniParse, {}},
     {::_pbi::TcParser::MiniParse, {}},
     {::_pbi::TcParser::MiniParse, {}},
@@ -4335,25 +4943,28 @@ PlayerState::_table_ = {
     65535, 65535
   }}, {{
     // uint64 player = 1;
-    {PROTOBUF_FIELD_OFFSET(PlayerState, _impl_.player_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kUInt64)},
+    {PROTOBUF_FIELD_OFFSET(PlayerState, _impl_.player_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kUInt64)},
     // .statsgate.Vec3 position = 2;
     {PROTOBUF_FIELD_OFFSET(PlayerState, _impl_.position_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
     // float speed = 3;
-    {PROTOBUF_FIELD_OFFSET(PlayerState, _impl_.speed_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    {PROTOBUF_FIELD_OFFSET(PlayerState, _impl_.speed_), _Internal::kHasBitsOffset + 5, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
     // float health = 4;
-    {PROTOBUF_FIELD_OFFSET(PlayerState, _impl_.health_), _Internal::kHasBitsOffset + 5, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    {PROTOBUF_FIELD_OFFSET(PlayerState, _impl_.health_), _Internal::kHasBitsOffset + 6, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
     // float ammo = 5;
-    {PROTOBUF_FIELD_OFFSET(PlayerState, _impl_.ammo_), _Internal::kHasBitsOffset + 6, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    {PROTOBUF_FIELD_OFFSET(PlayerState, _impl_.ammo_), _Internal::kHasBitsOffset + 7, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
     // string odf = 6;
     {PROTOBUF_FIELD_OFFSET(PlayerState, _impl_.odf_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
     // bool has_target = 7;
-    {PROTOBUF_FIELD_OFFSET(PlayerState, _impl_.has_target_), _Internal::kHasBitsOffset + 7, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    {PROTOBUF_FIELD_OFFSET(PlayerState, _impl_.has_target_), _Internal::kHasBitsOffset + 8, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
     // .statsgate.Quat orientation = 9;
     {PROTOBUF_FIELD_OFFSET(PlayerState, _impl_.orientation_), _Internal::kHasBitsOffset + 2, 1, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    // .statsgate.PlayerControls controls = 10;
+    {PROTOBUF_FIELD_OFFSET(PlayerState, _impl_.controls_), _Internal::kHasBitsOffset + 3, 2, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
   }},
   {{
       {::_pbi::TcParser::GetTable<::statsgate::Vec3>()},
       {::_pbi::TcParser::GetTable<::statsgate::Quat>()},
+      {::_pbi::TcParser::GetTable<::statsgate::PlayerControls>()},
   }},
   {{
     "\25\0\0\0\0\0\3\0\0\0\0\0\0\0\0\0"
@@ -4369,7 +4980,7 @@ PROTOBUF_NOINLINE void PlayerState::Clear() {
   (void) cached_has_bits;
 
   cached_has_bits = _impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0x00000007U)) {
+  if (BatchCheckHasBit(cached_has_bits, 0x0000000fU)) {
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       _impl_.odf_.ClearNonDefaultToEmpty();
     }
@@ -4381,12 +4992,17 @@ PROTOBUF_NOINLINE void PlayerState::Clear() {
       ABSL_DCHECK(_impl_.orientation_ != nullptr);
       _impl_.orientation_->Clear();
     }
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      ABSL_DCHECK(_impl_.controls_ != nullptr);
+      _impl_.controls_->Clear();
+    }
   }
-  if (BatchCheckHasBit(cached_has_bits, 0x000000f8U)) {
+  if (BatchCheckHasBit(cached_has_bits, 0x000000f0U)) {
     ::memset(&_impl_.player_, 0, static_cast<::size_t>(
-        reinterpret_cast<char*>(&_impl_.has_target_) -
-        reinterpret_cast<char*>(&_impl_.player_)) + sizeof(_impl_.has_target_));
+        reinterpret_cast<char*>(&_impl_.ammo_) -
+        reinterpret_cast<char*>(&_impl_.player_)) + sizeof(_impl_.ammo_));
   }
+  _impl_.has_target_ = false;
   _impl_._has_bits_.Clear();
   _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
 }
@@ -4411,7 +5027,7 @@ PROTOBUF_NOINLINE void PlayerState::Clear() {
 
   cached_has_bits = this_._impl_._has_bits_[0];
   // uint64 player = 1;
-  if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+  if (CheckHasBit(cached_has_bits, 0x00000010U)) {
     target = stream->EnsureSpace(target);
     target = ::_pbi::WireFormatLite::WriteUInt64ToArray(
         1, this_._internal_player(), target);
@@ -4425,21 +5041,21 @@ PROTOBUF_NOINLINE void PlayerState::Clear() {
   }
 
   // float speed = 3;
-  if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+  if (CheckHasBit(cached_has_bits, 0x00000020U)) {
     target = stream->EnsureSpace(target);
     target = ::_pbi::WireFormatLite::WriteFloatToArray(
         3, this_._internal_speed(), target);
   }
 
   // float health = 4;
-  if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+  if (CheckHasBit(cached_has_bits, 0x00000040U)) {
     target = stream->EnsureSpace(target);
     target = ::_pbi::WireFormatLite::WriteFloatToArray(
         4, this_._internal_health(), target);
   }
 
   // float ammo = 5;
-  if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+  if (CheckHasBit(cached_has_bits, 0x00000080U)) {
     target = stream->EnsureSpace(target);
     target = ::_pbi::WireFormatLite::WriteFloatToArray(
         5, this_._internal_ammo(), target);
@@ -4454,7 +5070,7 @@ PROTOBUF_NOINLINE void PlayerState::Clear() {
   }
 
   // bool has_target = 7;
-  if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+  if (CheckHasBit(cached_has_bits, 0x00000100U)) {
     target = stream->EnsureSpace(target);
     target = ::_pbi::WireFormatLite::WriteBoolToArray(
         7, this_._internal_has_target(), target);
@@ -4464,6 +5080,13 @@ PROTOBUF_NOINLINE void PlayerState::Clear() {
   if (CheckHasBit(cached_has_bits, 0x00000004U)) {
     target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
         9, *this_._impl_.orientation_, this_._impl_.orientation_->GetCachedSize(), target,
+        stream);
+  }
+
+  // .statsgate.PlayerControls controls = 10;
+  if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+        10, *this_._impl_.controls_, this_._impl_.controls_->GetCachedSize(), target,
         stream);
   }
 
@@ -4492,9 +5115,9 @@ PROTOBUF_NOINLINE void PlayerState::Clear() {
 
   ::_pbi::Prefetch5LinesFrom7Lines(&this_);
   cached_has_bits = this_._impl_._has_bits_[0];
-  total_size += ::absl::popcount(0x00000070U & cached_has_bits) * 5;
-  total_size += static_cast<bool>(0x00000080U & cached_has_bits) * 2;
-  if (BatchCheckHasBit(cached_has_bits, 0x0000000fU)) {
+  total_size += ::absl::popcount(0x000000e0U & cached_has_bits) * 5;
+  total_size += static_cast<bool>(0x00000100U & cached_has_bits) * 2;
+  if (BatchCheckHasBit(cached_has_bits, 0x0000001fU)) {
     // string odf = 6;
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
@@ -4510,8 +5133,13 @@ PROTOBUF_NOINLINE void PlayerState::Clear() {
       total_size += 1 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.orientation_);
     }
-    // uint64 player = 1;
+    // .statsgate.PlayerControls controls = 10;
     if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      total_size += 1 +
+                    ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.controls_);
+    }
+    // uint64 player = 1;
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
       total_size += ::_pbi::WireFormatLite::UInt64SizePlusOne(
           this_._internal_player());
     }
@@ -4556,20 +5184,28 @@ void PlayerState::MergeImpl(::google::protobuf::MessageLite& to_msg,
       }
     }
     if (CheckHasBit(cached_has_bits, 0x00000008U)) {
-      _this->_impl_.player_ = from._impl_.player_;
+      ABSL_DCHECK(from._impl_.controls_ != nullptr);
+      if (_this->_impl_.controls_ == nullptr) {
+        _this->_impl_.controls_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.controls_);
+      } else {
+        _this->_impl_.controls_->MergeFrom(*from._impl_.controls_);
+      }
     }
     if (CheckHasBit(cached_has_bits, 0x00000010U)) {
-      _this->_impl_.speed_ = from._impl_.speed_;
+      _this->_impl_.player_ = from._impl_.player_;
     }
     if (CheckHasBit(cached_has_bits, 0x00000020U)) {
-      _this->_impl_.health_ = from._impl_.health_;
+      _this->_impl_.speed_ = from._impl_.speed_;
     }
     if (CheckHasBit(cached_has_bits, 0x00000040U)) {
-      _this->_impl_.ammo_ = from._impl_.ammo_;
+      _this->_impl_.health_ = from._impl_.health_;
     }
     if (CheckHasBit(cached_has_bits, 0x00000080U)) {
-      _this->_impl_.has_target_ = from._impl_.has_target_;
+      _this->_impl_.ammo_ = from._impl_.ammo_;
     }
+  }
+  if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+    _this->_impl_.has_target_ = from._impl_.has_target_;
   }
   _this->_impl_._has_bits_[0] |= cached_has_bits;
   _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(

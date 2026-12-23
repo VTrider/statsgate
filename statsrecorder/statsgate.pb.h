@@ -101,6 +101,10 @@ class PickupPowerup;
 struct PickupPowerupDefaultTypeInternal;
 extern PickupPowerupDefaultTypeInternal _PickupPowerup_default_instance_;
 extern const ::google::protobuf::internal::ClassDataFull PickupPowerup_class_data_;
+class PlayerControls;
+struct PlayerControlsDefaultTypeInternal;
+extern PlayerControlsDefaultTypeInternal _PlayerControls_default_instance_;
+extern const ::google::protobuf::internal::ClassDataFull PlayerControls_class_data_;
 class PlayerInfo;
 struct PlayerInfoDefaultTypeInternal;
 extern PlayerInfoDefaultTypeInternal _PlayerInfo_default_instance_;
@@ -713,7 +717,7 @@ class UnitSniped final : public ::google::protobuf::Message
     return *reinterpret_cast<const UnitSniped*>(
         &_UnitSniped_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 12;
+  static constexpr int kIndexInFileMessages = 13;
   friend void swap(UnitSniped& a, UnitSniped& b) { a.Swap(&b); }
   inline void Swap(UnitSniped* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -992,7 +996,7 @@ class UnitDestroyed final : public ::google::protobuf::Message
     return *reinterpret_cast<const UnitDestroyed*>(
         &_UnitDestroyed_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 11;
+  static constexpr int kIndexInFileMessages = 12;
   friend void swap(UnitDestroyed& a, UnitDestroyed& b) { a.Swap(&b); }
   inline void Swap(UnitDestroyed* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -1297,7 +1301,7 @@ class ResourceState final : public ::google::protobuf::Message
     return *reinterpret_cast<const ResourceState*>(
         &_ResourceState_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 9;
+  static constexpr int kIndexInFileMessages = 10;
   friend void swap(ResourceState& a, ResourceState& b) { a.Swap(&b); }
   inline void Swap(ResourceState* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -1937,6 +1941,340 @@ class PlayerInfo final : public ::google::protobuf::Message
 extern const ::google::protobuf::internal::ClassDataFull PlayerInfo_class_data_;
 // -------------------------------------------------------------------
 
+class PlayerControls final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:statsgate.PlayerControls) */ {
+ public:
+  inline PlayerControls() : PlayerControls(nullptr) {}
+  ~PlayerControls() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(PlayerControls* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(PlayerControls));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR PlayerControls(::google::protobuf::internal::ConstantInitialized);
+
+  inline PlayerControls(const PlayerControls& from) : PlayerControls(nullptr, from) {}
+  inline PlayerControls(PlayerControls&& from) noexcept
+      : PlayerControls(nullptr, ::std::move(from)) {}
+  inline PlayerControls& operator=(const PlayerControls& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline PlayerControls& operator=(PlayerControls&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const PlayerControls& default_instance() {
+    return *reinterpret_cast<const PlayerControls*>(
+        &_PlayerControls_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 7;
+  friend void swap(PlayerControls& a, PlayerControls& b) { a.Swap(&b); }
+  inline void Swap(PlayerControls* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(PlayerControls* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  PlayerControls* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<PlayerControls>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const PlayerControls& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const PlayerControls& from) { PlayerControls::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(PlayerControls* PROTOBUF_NONNULL other);
+ private:
+  template <typename T>
+  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "statsgate.PlayerControls"; }
+
+  explicit PlayerControls(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  PlayerControls(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const PlayerControls& from);
+  PlayerControls(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, PlayerControls&& from) noexcept
+      : PlayerControls(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+  static void* PROTOBUF_NONNULL PlacementNew_(
+      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto InternalNewImpl_();
+
+ public:
+  static constexpr auto InternalGenerateClassData_();
+
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kBraccelFieldNumber = 1,
+    kSteerFieldNumber = 2,
+    kPitchFieldNumber = 3,
+    kStrafeFieldNumber = 4,
+    kJumpFieldNumber = 5,
+    kDeployFieldNumber = 6,
+    kEjectFieldNumber = 7,
+    kAbandonFieldNumber = 8,
+    kFireFieldNumber = 9,
+    kNextFieldNumber = 10,
+    kPrevFieldNumber = 11,
+    kSpecialFieldNumber = 12,
+  };
+  // float braccel = 1;
+  bool has_braccel() const;
+  void clear_braccel() ;
+  float braccel() const;
+  void set_braccel(float value);
+
+  private:
+  float _internal_braccel() const;
+  void _internal_set_braccel(float value);
+
+  public:
+  // float steer = 2;
+  bool has_steer() const;
+  void clear_steer() ;
+  float steer() const;
+  void set_steer(float value);
+
+  private:
+  float _internal_steer() const;
+  void _internal_set_steer(float value);
+
+  public:
+  // float pitch = 3;
+  bool has_pitch() const;
+  void clear_pitch() ;
+  float pitch() const;
+  void set_pitch(float value);
+
+  private:
+  float _internal_pitch() const;
+  void _internal_set_pitch(float value);
+
+  public:
+  // float strafe = 4;
+  bool has_strafe() const;
+  void clear_strafe() ;
+  float strafe() const;
+  void set_strafe(float value);
+
+  private:
+  float _internal_strafe() const;
+  void _internal_set_strafe(float value);
+
+  public:
+  // bool jump = 5;
+  bool has_jump() const;
+  void clear_jump() ;
+  bool jump() const;
+  void set_jump(bool value);
+
+  private:
+  bool _internal_jump() const;
+  void _internal_set_jump(bool value);
+
+  public:
+  // bool deploy = 6;
+  bool has_deploy() const;
+  void clear_deploy() ;
+  bool deploy() const;
+  void set_deploy(bool value);
+
+  private:
+  bool _internal_deploy() const;
+  void _internal_set_deploy(bool value);
+
+  public:
+  // bool eject = 7;
+  bool has_eject() const;
+  void clear_eject() ;
+  bool eject() const;
+  void set_eject(bool value);
+
+  private:
+  bool _internal_eject() const;
+  void _internal_set_eject(bool value);
+
+  public:
+  // bool abandon = 8;
+  bool has_abandon() const;
+  void clear_abandon() ;
+  bool abandon() const;
+  void set_abandon(bool value);
+
+  private:
+  bool _internal_abandon() const;
+  void _internal_set_abandon(bool value);
+
+  public:
+  // bool fire = 9;
+  bool has_fire() const;
+  void clear_fire() ;
+  bool fire() const;
+  void set_fire(bool value);
+
+  private:
+  bool _internal_fire() const;
+  void _internal_set_fire(bool value);
+
+  public:
+  // bool next = 10;
+  bool has_next() const;
+  void clear_next() ;
+  bool next() const;
+  void set_next(bool value);
+
+  private:
+  bool _internal_next() const;
+  void _internal_set_next(bool value);
+
+  public:
+  // bool prev = 11;
+  bool has_prev() const;
+  void clear_prev() ;
+  bool prev() const;
+  void set_prev(bool value);
+
+  private:
+  bool _internal_prev() const;
+  void _internal_set_prev(bool value);
+
+  public:
+  // bool special = 12;
+  bool has_special() const;
+  void clear_special() ;
+  bool special() const;
+  void set_special(bool value);
+
+  private:
+  bool _internal_special() const;
+  void _internal_set_special(bool value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:statsgate.PlayerControls)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<4, 12,
+                                   0, 0,
+                                   2>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const PlayerControls& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    float braccel_;
+    float steer_;
+    float pitch_;
+    float strafe_;
+    bool jump_;
+    bool deploy_;
+    bool eject_;
+    bool abandon_;
+    bool fire_;
+    bool next_;
+    bool prev_;
+    bool special_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_statsgate_2eproto;
+};
+
+extern const ::google::protobuf::internal::ClassDataFull PlayerControls_class_data_;
+// -------------------------------------------------------------------
+
 class PickupPowerup final : public ::google::protobuf::Message
 /* @@protoc_insertion_point(class_definition:statsgate.PickupPowerup) */ {
  public:
@@ -1992,7 +2330,7 @@ class PickupPowerup final : public ::google::protobuf::Message
     return *reinterpret_cast<const PickupPowerup*>(
         &_PickupPowerup_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 13;
+  static constexpr int kIndexInFileMessages = 14;
   friend void swap(PickupPowerup& a, PickupPowerup& b) { a.Swap(&b); }
   inline void Swap(PickupPowerup* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -2258,7 +2596,7 @@ class MagnetForce final : public ::google::protobuf::Message
     return *reinterpret_cast<const MagnetForce*>(
         &_MagnetForce_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 16;
+  static constexpr int kIndexInFileMessages = 17;
   friend void swap(MagnetForce& a, MagnetForce& b) { a.Swap(&b); }
   inline void Swap(MagnetForce* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -2829,228 +3167,6 @@ class DamageDealt final : public ::google::protobuf::Message
 };
 
 extern const ::google::protobuf::internal::ClassDataFull DamageDealt_class_data_;
-// -------------------------------------------------------------------
-
-class BulletInit final : public ::google::protobuf::Message
-/* @@protoc_insertion_point(class_definition:statsgate.BulletInit) */ {
- public:
-  inline BulletInit() : BulletInit(nullptr) {}
-  ~BulletInit() PROTOBUF_FINAL;
-
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-  void operator delete(BulletInit* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
-    SharedDtor(*msg);
-    ::google::protobuf::internal::SizedDelete(msg, sizeof(BulletInit));
-  }
-#endif
-
-  template <typename = void>
-  explicit PROTOBUF_CONSTEXPR BulletInit(::google::protobuf::internal::ConstantInitialized);
-
-  inline BulletInit(const BulletInit& from) : BulletInit(nullptr, from) {}
-  inline BulletInit(BulletInit&& from) noexcept
-      : BulletInit(nullptr, ::std::move(from)) {}
-  inline BulletInit& operator=(const BulletInit& from) {
-    CopyFrom(from);
-    return *this;
-  }
-  inline BulletInit& operator=(BulletInit&& from) noexcept {
-    if (this == &from) return *this;
-    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
-      InternalSwap(&from);
-    } else {
-      CopyFrom(from);
-    }
-    return *this;
-  }
-
-  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
-      ABSL_ATTRIBUTE_LIFETIME_BOUND {
-    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
-  }
-  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
-      ABSL_ATTRIBUTE_LIFETIME_BOUND {
-    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
-  }
-
-  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
-    return GetDescriptor();
-  }
-  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
-    return default_instance().GetMetadata().descriptor;
-  }
-  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
-    return default_instance().GetMetadata().reflection;
-  }
-  static const BulletInit& default_instance() {
-    return *reinterpret_cast<const BulletInit*>(
-        &_BulletInit_default_instance_);
-  }
-  static constexpr int kIndexInFileMessages = 4;
-  friend void swap(BulletInit& a, BulletInit& b) { a.Swap(&b); }
-  inline void Swap(BulletInit* PROTOBUF_NONNULL other) {
-    if (other == this) return;
-    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
-      InternalSwap(other);
-    } else {
-      ::google::protobuf::internal::GenericSwap(this, other);
-    }
-  }
-  void UnsafeArenaSwap(BulletInit* PROTOBUF_NONNULL other) {
-    if (other == this) return;
-    ABSL_DCHECK(GetArena() == other->GetArena());
-    InternalSwap(other);
-  }
-
-  // implements Message ----------------------------------------------
-
-  BulletInit* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
-    return ::google::protobuf::Message::DefaultConstruct<BulletInit>(arena);
-  }
-  using ::google::protobuf::Message::CopyFrom;
-  void CopyFrom(const BulletInit& from);
-  using ::google::protobuf::Message::MergeFrom;
-  void MergeFrom(const BulletInit& from) { BulletInit::MergeImpl(*this, from); }
-
-  private:
-  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
-                        const ::google::protobuf::MessageLite& from_msg);
-
-  public:
-  bool IsInitialized() const {
-    return true;
-  }
-  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
-  #if defined(PROTOBUF_CUSTOM_VTABLE)
-  private:
-  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
-  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
-      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
-      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
-
-  public:
-  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
-  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
-      ::uint8_t* PROTOBUF_NONNULL target,
-      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
-    return _InternalSerialize(*this, target, stream);
-  }
-  #else   // PROTOBUF_CUSTOM_VTABLE
-  ::size_t ByteSizeLong() const final;
-  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
-      ::uint8_t* PROTOBUF_NONNULL target,
-      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
-  #endif  // PROTOBUF_CUSTOM_VTABLE
-  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
-
-  private:
-  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-  static void SharedDtor(MessageLite& self);
-  void InternalSwap(BulletInit* PROTOBUF_NONNULL other);
- private:
-  template <typename T>
-  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
-  static ::absl::string_view FullMessageName() { return "statsgate.BulletInit"; }
-
-  explicit BulletInit(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-  BulletInit(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const BulletInit& from);
-  BulletInit(
-      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, BulletInit&& from) noexcept
-      : BulletInit(arena) {
-    *this = ::std::move(from);
-  }
-  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
-  static void* PROTOBUF_NONNULL PlacementNew_(
-      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
-      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-  static constexpr auto InternalNewImpl_();
-
- public:
-  static constexpr auto InternalGenerateClassData_();
-
-  ::google::protobuf::Metadata GetMetadata() const;
-  // nested types ----------------------------------------------------
-
-  // accessors -------------------------------------------------------
-  enum : int {
-    kOrdnanceOdfFieldNumber = 3,
-    kShooterFieldNumber = 2,
-    kTickFieldNumber = 1,
-  };
-  // string ordnance_odf = 3;
-  bool has_ordnance_odf() const;
-  void clear_ordnance_odf() ;
-  const ::std::string& ordnance_odf() const;
-  template <typename Arg_ = const ::std::string&, typename... Args_>
-  void set_ordnance_odf(Arg_&& arg, Args_... args);
-  ::std::string* PROTOBUF_NONNULL mutable_ordnance_odf();
-  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_ordnance_odf();
-  void set_allocated_ordnance_odf(::std::string* PROTOBUF_NULLABLE value);
-
-  private:
-  const ::std::string& _internal_ordnance_odf() const;
-  PROTOBUF_ALWAYS_INLINE void _internal_set_ordnance_odf(const ::std::string& value);
-  ::std::string* PROTOBUF_NONNULL _internal_mutable_ordnance_odf();
-
-  public:
-  // uint64 shooter = 2;
-  bool has_shooter() const;
-  void clear_shooter() ;
-  ::uint64_t shooter() const;
-  void set_shooter(::uint64_t value);
-
-  private:
-  ::uint64_t _internal_shooter() const;
-  void _internal_set_shooter(::uint64_t value);
-
-  public:
-  // uint32 tick = 1;
-  bool has_tick() const;
-  void clear_tick() ;
-  ::uint32_t tick() const;
-  void set_tick(::uint32_t value);
-
-  private:
-  ::uint32_t _internal_tick() const;
-  void _internal_set_tick(::uint32_t value);
-
-  public:
-  // @@protoc_insertion_point(class_scope:statsgate.BulletInit)
- private:
-  class _Internal;
-  friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<2, 3,
-                                   0, 41,
-                                   2>
-      _table_;
-
-  friend class ::google::protobuf::MessageLite;
-  friend class ::google::protobuf::Arena;
-  template <typename T>
-  friend class ::google::protobuf::Arena::InternalHelper;
-  using InternalArenaConstructable_ = void;
-  using DestructorSkippable_ = void;
-  struct Impl_ {
-    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
-    inline explicit Impl_(
-        ::google::protobuf::internal::InternalVisibility visibility,
-        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-    inline explicit Impl_(
-        ::google::protobuf::internal::InternalVisibility visibility,
-        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
-        const BulletInit& from_msg);
-    ::google::protobuf::internal::HasBits<1> _has_bits_;
-    ::google::protobuf::internal::CachedSize _cached_size_;
-    ::google::protobuf::internal::ArenaStringPtr ordnance_odf_;
-    ::uint64_t shooter_;
-    ::uint32_t tick_;
-    PROTOBUF_TSAN_DECLARE_MEMBER
-  };
-  union { Impl_ _impl_; };
-  friend struct ::TableStruct_statsgate_2eproto;
-};
-
-extern const ::google::protobuf::internal::ClassDataFull BulletInit_class_data_;
 // -------------------------------------------------------------------
 
 class BulletHit final : public ::google::protobuf::Message
@@ -3842,7 +3958,7 @@ class PoolPlanted final : public ::google::protobuf::Message
     return *reinterpret_cast<const PoolPlanted*>(
         &_PoolPlanted_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 15;
+  static constexpr int kIndexInFileMessages = 16;
   friend void swap(PoolPlanted& a, PoolPlanted& b) { a.Swap(&b); }
   inline void Swap(PoolPlanted* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -4080,7 +4196,7 @@ class PlayerState final : public ::google::protobuf::Message
     return *reinterpret_cast<const PlayerState*>(
         &_PlayerState_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 7;
+  static constexpr int kIndexInFileMessages = 8;
   friend void swap(PlayerState& a, PlayerState& b) { a.Swap(&b); }
   inline void Swap(PlayerState* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -4170,6 +4286,7 @@ class PlayerState final : public ::google::protobuf::Message
     kOdfFieldNumber = 6,
     kPositionFieldNumber = 2,
     kOrientationFieldNumber = 9,
+    kControlsFieldNumber = 10,
     kPlayerFieldNumber = 1,
     kSpeedFieldNumber = 3,
     kHealthFieldNumber = 4,
@@ -4220,6 +4337,21 @@ class PlayerState final : public ::google::protobuf::Message
   private:
   const ::statsgate::Quat& _internal_orientation() const;
   ::statsgate::Quat* PROTOBUF_NONNULL _internal_mutable_orientation();
+
+  public:
+  // .statsgate.PlayerControls controls = 10;
+  bool has_controls() const;
+  void clear_controls() ;
+  const ::statsgate::PlayerControls& controls() const;
+  [[nodiscard]] ::statsgate::PlayerControls* PROTOBUF_NULLABLE release_controls();
+  ::statsgate::PlayerControls* PROTOBUF_NONNULL mutable_controls();
+  void set_allocated_controls(::statsgate::PlayerControls* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_controls(::statsgate::PlayerControls* PROTOBUF_NULLABLE value);
+  ::statsgate::PlayerControls* PROTOBUF_NULLABLE unsafe_arena_release_controls();
+
+  private:
+  const ::statsgate::PlayerControls& _internal_controls() const;
+  ::statsgate::PlayerControls* PROTOBUF_NONNULL _internal_mutable_controls();
 
   public:
   // uint64 player = 1;
@@ -4281,8 +4413,8 @@ class PlayerState final : public ::google::protobuf::Message
  private:
   class _Internal;
   friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<4, 8,
-                                   2, 41,
+  static const ::google::protobuf::internal::TcParseTable<4, 9,
+                                   3, 41,
                                    2>
       _table_;
 
@@ -4306,6 +4438,7 @@ class PlayerState final : public ::google::protobuf::Message
     ::google::protobuf::internal::ArenaStringPtr odf_;
     ::statsgate::Vec3* PROTOBUF_NULLABLE position_;
     ::statsgate::Quat* PROTOBUF_NULLABLE orientation_;
+    ::statsgate::PlayerControls* PROTOBUF_NULLABLE controls_;
     ::uint64_t player_;
     float speed_;
     float health_;
@@ -4318,6 +4451,262 @@ class PlayerState final : public ::google::protobuf::Message
 };
 
 extern const ::google::protobuf::internal::ClassDataFull PlayerState_class_data_;
+// -------------------------------------------------------------------
+
+class BulletInit final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:statsgate.BulletInit) */ {
+ public:
+  inline BulletInit() : BulletInit(nullptr) {}
+  ~BulletInit() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(BulletInit* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(BulletInit));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR BulletInit(::google::protobuf::internal::ConstantInitialized);
+
+  inline BulletInit(const BulletInit& from) : BulletInit(nullptr, from) {}
+  inline BulletInit(BulletInit&& from) noexcept
+      : BulletInit(nullptr, ::std::move(from)) {}
+  inline BulletInit& operator=(const BulletInit& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline BulletInit& operator=(BulletInit&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const BulletInit& default_instance() {
+    return *reinterpret_cast<const BulletInit*>(
+        &_BulletInit_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 4;
+  friend void swap(BulletInit& a, BulletInit& b) { a.Swap(&b); }
+  inline void Swap(BulletInit* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(BulletInit* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  BulletInit* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<BulletInit>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const BulletInit& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const BulletInit& from) { BulletInit::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(BulletInit* PROTOBUF_NONNULL other);
+ private:
+  template <typename T>
+  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "statsgate.BulletInit"; }
+
+  explicit BulletInit(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  BulletInit(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const BulletInit& from);
+  BulletInit(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, BulletInit&& from) noexcept
+      : BulletInit(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+  static void* PROTOBUF_NONNULL PlacementNew_(
+      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto InternalNewImpl_();
+
+ public:
+  static constexpr auto InternalGenerateClassData_();
+
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kOrdnanceOdfFieldNumber = 3,
+    kPositionFieldNumber = 4,
+    kVelocityFieldNumber = 5,
+    kShooterFieldNumber = 2,
+    kTickFieldNumber = 1,
+  };
+  // string ordnance_odf = 3;
+  bool has_ordnance_odf() const;
+  void clear_ordnance_odf() ;
+  const ::std::string& ordnance_odf() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_ordnance_odf(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_ordnance_odf();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_ordnance_odf();
+  void set_allocated_ordnance_odf(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_ordnance_odf() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_ordnance_odf(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_ordnance_odf();
+
+  public:
+  // .statsgate.Vec3 position = 4;
+  bool has_position() const;
+  void clear_position() ;
+  const ::statsgate::Vec3& position() const;
+  [[nodiscard]] ::statsgate::Vec3* PROTOBUF_NULLABLE release_position();
+  ::statsgate::Vec3* PROTOBUF_NONNULL mutable_position();
+  void set_allocated_position(::statsgate::Vec3* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_position(::statsgate::Vec3* PROTOBUF_NULLABLE value);
+  ::statsgate::Vec3* PROTOBUF_NULLABLE unsafe_arena_release_position();
+
+  private:
+  const ::statsgate::Vec3& _internal_position() const;
+  ::statsgate::Vec3* PROTOBUF_NONNULL _internal_mutable_position();
+
+  public:
+  // .statsgate.Vec3 velocity = 5;
+  bool has_velocity() const;
+  void clear_velocity() ;
+  const ::statsgate::Vec3& velocity() const;
+  [[nodiscard]] ::statsgate::Vec3* PROTOBUF_NULLABLE release_velocity();
+  ::statsgate::Vec3* PROTOBUF_NONNULL mutable_velocity();
+  void set_allocated_velocity(::statsgate::Vec3* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_velocity(::statsgate::Vec3* PROTOBUF_NULLABLE value);
+  ::statsgate::Vec3* PROTOBUF_NULLABLE unsafe_arena_release_velocity();
+
+  private:
+  const ::statsgate::Vec3& _internal_velocity() const;
+  ::statsgate::Vec3* PROTOBUF_NONNULL _internal_mutable_velocity();
+
+  public:
+  // uint64 shooter = 2;
+  bool has_shooter() const;
+  void clear_shooter() ;
+  ::uint64_t shooter() const;
+  void set_shooter(::uint64_t value);
+
+  private:
+  ::uint64_t _internal_shooter() const;
+  void _internal_set_shooter(::uint64_t value);
+
+  public:
+  // uint32 tick = 1;
+  bool has_tick() const;
+  void clear_tick() ;
+  ::uint32_t tick() const;
+  void set_tick(::uint32_t value);
+
+  private:
+  ::uint32_t _internal_tick() const;
+  void _internal_set_tick(::uint32_t value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:statsgate.BulletInit)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<3, 5,
+                                   2, 41,
+                                   2>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const BulletInit& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::google::protobuf::internal::ArenaStringPtr ordnance_odf_;
+    ::statsgate::Vec3* PROTOBUF_NULLABLE position_;
+    ::statsgate::Vec3* PROTOBUF_NULLABLE velocity_;
+    ::uint64_t shooter_;
+    ::uint32_t tick_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_statsgate_2eproto;
+};
+
+extern const ::google::protobuf::internal::ClassDataFull BulletInit_class_data_;
 // -------------------------------------------------------------------
 
 class BuildEvent final : public ::google::protobuf::Message
@@ -4375,7 +4764,7 @@ class BuildEvent final : public ::google::protobuf::Message
     return *reinterpret_cast<const BuildEvent*>(
         &_BuildEvent_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 14;
+  static constexpr int kIndexInFileMessages = 15;
   friend void swap(BuildEvent& a, BuildEvent& b) { a.Swap(&b); }
   inline void Swap(BuildEvent* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -4670,7 +5059,7 @@ class AIState final : public ::google::protobuf::Message
     return *reinterpret_cast<const AIState*>(
         &_AIState_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 8;
+  static constexpr int kIndexInFileMessages = 9;
   friend void swap(AIState& a, AIState& b) { a.Swap(&b); }
   inline void Swap(AIState* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -4926,7 +5315,7 @@ class UpdateTick final : public ::google::protobuf::Message
     return *reinterpret_cast<const UpdateTick*>(
         &_UpdateTick_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 10;
+  static constexpr int kIndexInFileMessages = 11;
   friend void swap(UpdateTick& a, UpdateTick& b) { a.Swap(&b); }
   inline void Swap(UpdateTick* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -5183,7 +5572,7 @@ class StatEvent final : public ::google::protobuf::Message
     kMagnetForce = 11,
     EVENT_TYPE_NOT_SET = 0,
   };
-  static constexpr int kIndexInFileMessages = 17;
+  static constexpr int kIndexInFileMessages = 18;
   friend void swap(StatEvent& a, StatEvent& b) { a.Swap(&b); }
   inline void Swap(StatEvent* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -5589,7 +5978,7 @@ class ClientStatSession final : public ::google::protobuf::Message
     return *reinterpret_cast<const ClientStatSession*>(
         &_ClientStatSession_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 18;
+  static constexpr int kIndexInFileMessages = 19;
   friend void swap(ClientStatSession& a, ClientStatSession& b) { a.Swap(&b); }
   inline void Swap(ClientStatSession* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -6873,14 +7262,14 @@ inline void StatHeader::_internal_set_recorder_type(::statsgate::RecorderType va
 
 // uint32 tick = 1;
 inline bool BulletInit::has_tick() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000004U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000010U);
   return value;
 }
 inline void BulletInit::clear_tick() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.tick_ = 0u;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000004U);
+                  0x00000010U);
 }
 inline ::uint32_t BulletInit::tick() const {
   // @@protoc_insertion_point(field_get:statsgate.BulletInit.tick)
@@ -6888,7 +7277,7 @@ inline ::uint32_t BulletInit::tick() const {
 }
 inline void BulletInit::set_tick(::uint32_t value) {
   _internal_set_tick(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
   // @@protoc_insertion_point(field_set:statsgate.BulletInit.tick)
 }
 inline ::uint32_t BulletInit::_internal_tick() const {
@@ -6902,14 +7291,14 @@ inline void BulletInit::_internal_set_tick(::uint32_t value) {
 
 // uint64 shooter = 2;
 inline bool BulletInit::has_shooter() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000002U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000008U);
   return value;
 }
 inline void BulletInit::clear_shooter() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.shooter_ = ::uint64_t{0u};
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000002U);
+                  0x00000008U);
 }
 inline ::uint64_t BulletInit::shooter() const {
   // @@protoc_insertion_point(field_get:statsgate.BulletInit.shooter)
@@ -6917,7 +7306,7 @@ inline ::uint64_t BulletInit::shooter() const {
 }
 inline void BulletInit::set_shooter(::uint64_t value) {
   _internal_set_shooter(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
   // @@protoc_insertion_point(field_set:statsgate.BulletInit.shooter)
 }
 inline ::uint64_t BulletInit::_internal_shooter() const {
@@ -6996,6 +7385,204 @@ inline void BulletInit::set_allocated_ordnance_odf(::std::string* PROTOBUF_NULLA
     _impl_.ordnance_odf_.Set("", GetArena());
   }
   // @@protoc_insertion_point(field_set_allocated:statsgate.BulletInit.ordnance_odf)
+}
+
+// .statsgate.Vec3 position = 4;
+inline bool BulletInit::has_position() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000002U);
+  PROTOBUF_ASSUME(!value || _impl_.position_ != nullptr);
+  return value;
+}
+inline void BulletInit::clear_position() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.position_ != nullptr) _impl_.position_->Clear();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000002U);
+}
+inline const ::statsgate::Vec3& BulletInit::_internal_position() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::statsgate::Vec3* p = _impl_.position_;
+  return p != nullptr ? *p : reinterpret_cast<const ::statsgate::Vec3&>(::statsgate::_Vec3_default_instance_);
+}
+inline const ::statsgate::Vec3& BulletInit::position() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:statsgate.BulletInit.position)
+  return _internal_position();
+}
+inline void BulletInit::unsafe_arena_set_allocated_position(
+    ::statsgate::Vec3* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.position_);
+  }
+  _impl_.position_ = reinterpret_cast<::statsgate::Vec3*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:statsgate.BulletInit.position)
+}
+inline ::statsgate::Vec3* PROTOBUF_NULLABLE BulletInit::release_position() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ::statsgate::Vec3* released = _impl_.position_;
+  _impl_.position_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::statsgate::Vec3* PROTOBUF_NULLABLE BulletInit::unsafe_arena_release_position() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:statsgate.BulletInit.position)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ::statsgate::Vec3* temp = _impl_.position_;
+  _impl_.position_ = nullptr;
+  return temp;
+}
+inline ::statsgate::Vec3* PROTOBUF_NONNULL BulletInit::_internal_mutable_position() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.position_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::statsgate::Vec3>(GetArena());
+    _impl_.position_ = reinterpret_cast<::statsgate::Vec3*>(p);
+  }
+  return _impl_.position_;
+}
+inline ::statsgate::Vec3* PROTOBUF_NONNULL BulletInit::mutable_position()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ::statsgate::Vec3* _msg = _internal_mutable_position();
+  // @@protoc_insertion_point(field_mutable:statsgate.BulletInit.position)
+  return _msg;
+}
+inline void BulletInit::set_allocated_position(::statsgate::Vec3* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.position_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = value->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  }
+
+  _impl_.position_ = reinterpret_cast<::statsgate::Vec3*>(value);
+  // @@protoc_insertion_point(field_set_allocated:statsgate.BulletInit.position)
+}
+
+// .statsgate.Vec3 velocity = 5;
+inline bool BulletInit::has_velocity() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000004U);
+  PROTOBUF_ASSUME(!value || _impl_.velocity_ != nullptr);
+  return value;
+}
+inline void BulletInit::clear_velocity() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.velocity_ != nullptr) _impl_.velocity_->Clear();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000004U);
+}
+inline const ::statsgate::Vec3& BulletInit::_internal_velocity() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::statsgate::Vec3* p = _impl_.velocity_;
+  return p != nullptr ? *p : reinterpret_cast<const ::statsgate::Vec3&>(::statsgate::_Vec3_default_instance_);
+}
+inline const ::statsgate::Vec3& BulletInit::velocity() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:statsgate.BulletInit.velocity)
+  return _internal_velocity();
+}
+inline void BulletInit::unsafe_arena_set_allocated_velocity(
+    ::statsgate::Vec3* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.velocity_);
+  }
+  _impl_.velocity_ = reinterpret_cast<::statsgate::Vec3*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:statsgate.BulletInit.velocity)
+}
+inline ::statsgate::Vec3* PROTOBUF_NULLABLE BulletInit::release_velocity() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ::statsgate::Vec3* released = _impl_.velocity_;
+  _impl_.velocity_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::statsgate::Vec3* PROTOBUF_NULLABLE BulletInit::unsafe_arena_release_velocity() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:statsgate.BulletInit.velocity)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ::statsgate::Vec3* temp = _impl_.velocity_;
+  _impl_.velocity_ = nullptr;
+  return temp;
+}
+inline ::statsgate::Vec3* PROTOBUF_NONNULL BulletInit::_internal_mutable_velocity() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.velocity_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::statsgate::Vec3>(GetArena());
+    _impl_.velocity_ = reinterpret_cast<::statsgate::Vec3*>(p);
+  }
+  return _impl_.velocity_;
+}
+inline ::statsgate::Vec3* PROTOBUF_NONNULL BulletInit::mutable_velocity()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ::statsgate::Vec3* _msg = _internal_mutable_velocity();
+  // @@protoc_insertion_point(field_mutable:statsgate.BulletInit.velocity)
+  return _msg;
+}
+inline void BulletInit::set_allocated_velocity(::statsgate::Vec3* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.velocity_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = value->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  }
+
+  _impl_.velocity_ = reinterpret_cast<::statsgate::Vec3*>(value);
+  // @@protoc_insertion_point(field_set_allocated:statsgate.BulletInit.velocity)
 }
 
 // -------------------------------------------------------------------
@@ -7770,18 +8357,370 @@ inline void DamageDealt::_internal_set_amount(float value) {
 
 // -------------------------------------------------------------------
 
+// PlayerControls
+
+// float braccel = 1;
+inline bool PlayerControls::has_braccel() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000001U);
+  return value;
+}
+inline void PlayerControls::clear_braccel() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.braccel_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000001U);
+}
+inline float PlayerControls::braccel() const {
+  // @@protoc_insertion_point(field_get:statsgate.PlayerControls.braccel)
+  return _internal_braccel();
+}
+inline void PlayerControls::set_braccel(float value) {
+  _internal_set_braccel(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  // @@protoc_insertion_point(field_set:statsgate.PlayerControls.braccel)
+}
+inline float PlayerControls::_internal_braccel() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.braccel_;
+}
+inline void PlayerControls::_internal_set_braccel(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.braccel_ = value;
+}
+
+// float steer = 2;
+inline bool PlayerControls::has_steer() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000002U);
+  return value;
+}
+inline void PlayerControls::clear_steer() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.steer_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000002U);
+}
+inline float PlayerControls::steer() const {
+  // @@protoc_insertion_point(field_get:statsgate.PlayerControls.steer)
+  return _internal_steer();
+}
+inline void PlayerControls::set_steer(float value) {
+  _internal_set_steer(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  // @@protoc_insertion_point(field_set:statsgate.PlayerControls.steer)
+}
+inline float PlayerControls::_internal_steer() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.steer_;
+}
+inline void PlayerControls::_internal_set_steer(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.steer_ = value;
+}
+
+// float pitch = 3;
+inline bool PlayerControls::has_pitch() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000004U);
+  return value;
+}
+inline void PlayerControls::clear_pitch() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.pitch_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000004U);
+}
+inline float PlayerControls::pitch() const {
+  // @@protoc_insertion_point(field_get:statsgate.PlayerControls.pitch)
+  return _internal_pitch();
+}
+inline void PlayerControls::set_pitch(float value) {
+  _internal_set_pitch(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  // @@protoc_insertion_point(field_set:statsgate.PlayerControls.pitch)
+}
+inline float PlayerControls::_internal_pitch() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.pitch_;
+}
+inline void PlayerControls::_internal_set_pitch(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.pitch_ = value;
+}
+
+// float strafe = 4;
+inline bool PlayerControls::has_strafe() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000008U);
+  return value;
+}
+inline void PlayerControls::clear_strafe() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.strafe_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000008U);
+}
+inline float PlayerControls::strafe() const {
+  // @@protoc_insertion_point(field_get:statsgate.PlayerControls.strafe)
+  return _internal_strafe();
+}
+inline void PlayerControls::set_strafe(float value) {
+  _internal_set_strafe(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  // @@protoc_insertion_point(field_set:statsgate.PlayerControls.strafe)
+}
+inline float PlayerControls::_internal_strafe() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.strafe_;
+}
+inline void PlayerControls::_internal_set_strafe(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.strafe_ = value;
+}
+
+// bool jump = 5;
+inline bool PlayerControls::has_jump() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000010U);
+  return value;
+}
+inline void PlayerControls::clear_jump() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.jump_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000010U);
+}
+inline bool PlayerControls::jump() const {
+  // @@protoc_insertion_point(field_get:statsgate.PlayerControls.jump)
+  return _internal_jump();
+}
+inline void PlayerControls::set_jump(bool value) {
+  _internal_set_jump(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  // @@protoc_insertion_point(field_set:statsgate.PlayerControls.jump)
+}
+inline bool PlayerControls::_internal_jump() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.jump_;
+}
+inline void PlayerControls::_internal_set_jump(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.jump_ = value;
+}
+
+// bool deploy = 6;
+inline bool PlayerControls::has_deploy() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000020U);
+  return value;
+}
+inline void PlayerControls::clear_deploy() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.deploy_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000020U);
+}
+inline bool PlayerControls::deploy() const {
+  // @@protoc_insertion_point(field_get:statsgate.PlayerControls.deploy)
+  return _internal_deploy();
+}
+inline void PlayerControls::set_deploy(bool value) {
+  _internal_set_deploy(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  // @@protoc_insertion_point(field_set:statsgate.PlayerControls.deploy)
+}
+inline bool PlayerControls::_internal_deploy() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.deploy_;
+}
+inline void PlayerControls::_internal_set_deploy(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.deploy_ = value;
+}
+
+// bool eject = 7;
+inline bool PlayerControls::has_eject() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000040U);
+  return value;
+}
+inline void PlayerControls::clear_eject() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.eject_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000040U);
+}
+inline bool PlayerControls::eject() const {
+  // @@protoc_insertion_point(field_get:statsgate.PlayerControls.eject)
+  return _internal_eject();
+}
+inline void PlayerControls::set_eject(bool value) {
+  _internal_set_eject(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  // @@protoc_insertion_point(field_set:statsgate.PlayerControls.eject)
+}
+inline bool PlayerControls::_internal_eject() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.eject_;
+}
+inline void PlayerControls::_internal_set_eject(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.eject_ = value;
+}
+
+// bool abandon = 8;
+inline bool PlayerControls::has_abandon() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000080U);
+  return value;
+}
+inline void PlayerControls::clear_abandon() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.abandon_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000080U);
+}
+inline bool PlayerControls::abandon() const {
+  // @@protoc_insertion_point(field_get:statsgate.PlayerControls.abandon)
+  return _internal_abandon();
+}
+inline void PlayerControls::set_abandon(bool value) {
+  _internal_set_abandon(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+  // @@protoc_insertion_point(field_set:statsgate.PlayerControls.abandon)
+}
+inline bool PlayerControls::_internal_abandon() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.abandon_;
+}
+inline void PlayerControls::_internal_set_abandon(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.abandon_ = value;
+}
+
+// bool fire = 9;
+inline bool PlayerControls::has_fire() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000100U);
+  return value;
+}
+inline void PlayerControls::clear_fire() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.fire_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000100U);
+}
+inline bool PlayerControls::fire() const {
+  // @@protoc_insertion_point(field_get:statsgate.PlayerControls.fire)
+  return _internal_fire();
+}
+inline void PlayerControls::set_fire(bool value) {
+  _internal_set_fire(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000100U);
+  // @@protoc_insertion_point(field_set:statsgate.PlayerControls.fire)
+}
+inline bool PlayerControls::_internal_fire() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.fire_;
+}
+inline void PlayerControls::_internal_set_fire(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.fire_ = value;
+}
+
+// bool next = 10;
+inline bool PlayerControls::has_next() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000200U);
+  return value;
+}
+inline void PlayerControls::clear_next() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.next_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000200U);
+}
+inline bool PlayerControls::next() const {
+  // @@protoc_insertion_point(field_get:statsgate.PlayerControls.next)
+  return _internal_next();
+}
+inline void PlayerControls::set_next(bool value) {
+  _internal_set_next(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000200U);
+  // @@protoc_insertion_point(field_set:statsgate.PlayerControls.next)
+}
+inline bool PlayerControls::_internal_next() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.next_;
+}
+inline void PlayerControls::_internal_set_next(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.next_ = value;
+}
+
+// bool prev = 11;
+inline bool PlayerControls::has_prev() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000400U);
+  return value;
+}
+inline void PlayerControls::clear_prev() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.prev_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000400U);
+}
+inline bool PlayerControls::prev() const {
+  // @@protoc_insertion_point(field_get:statsgate.PlayerControls.prev)
+  return _internal_prev();
+}
+inline void PlayerControls::set_prev(bool value) {
+  _internal_set_prev(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000400U);
+  // @@protoc_insertion_point(field_set:statsgate.PlayerControls.prev)
+}
+inline bool PlayerControls::_internal_prev() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.prev_;
+}
+inline void PlayerControls::_internal_set_prev(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.prev_ = value;
+}
+
+// bool special = 12;
+inline bool PlayerControls::has_special() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000800U);
+  return value;
+}
+inline void PlayerControls::clear_special() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.special_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000800U);
+}
+inline bool PlayerControls::special() const {
+  // @@protoc_insertion_point(field_get:statsgate.PlayerControls.special)
+  return _internal_special();
+}
+inline void PlayerControls::set_special(bool value) {
+  _internal_set_special(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000800U);
+  // @@protoc_insertion_point(field_set:statsgate.PlayerControls.special)
+}
+inline bool PlayerControls::_internal_special() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.special_;
+}
+inline void PlayerControls::_internal_set_special(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.special_ = value;
+}
+
+// -------------------------------------------------------------------
+
 // PlayerState
 
 // uint64 player = 1;
 inline bool PlayerState::has_player() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000008U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000010U);
   return value;
 }
 inline void PlayerState::clear_player() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.player_ = ::uint64_t{0u};
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000008U);
+                  0x00000010U);
 }
 inline ::uint64_t PlayerState::player() const {
   // @@protoc_insertion_point(field_get:statsgate.PlayerState.player)
@@ -7789,7 +8728,7 @@ inline ::uint64_t PlayerState::player() const {
 }
 inline void PlayerState::set_player(::uint64_t value) {
   _internal_set_player(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
   // @@protoc_insertion_point(field_set:statsgate.PlayerState.player)
 }
 inline ::uint64_t PlayerState::_internal_player() const {
@@ -7902,14 +8841,14 @@ inline void PlayerState::set_allocated_position(::statsgate::Vec3* PROTOBUF_NULL
 
 // float speed = 3;
 inline bool PlayerState::has_speed() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000010U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000020U);
   return value;
 }
 inline void PlayerState::clear_speed() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.speed_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000010U);
+                  0x00000020U);
 }
 inline float PlayerState::speed() const {
   // @@protoc_insertion_point(field_get:statsgate.PlayerState.speed)
@@ -7917,7 +8856,7 @@ inline float PlayerState::speed() const {
 }
 inline void PlayerState::set_speed(float value) {
   _internal_set_speed(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
   // @@protoc_insertion_point(field_set:statsgate.PlayerState.speed)
 }
 inline float PlayerState::_internal_speed() const {
@@ -7931,14 +8870,14 @@ inline void PlayerState::_internal_set_speed(float value) {
 
 // float health = 4;
 inline bool PlayerState::has_health() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000020U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000040U);
   return value;
 }
 inline void PlayerState::clear_health() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.health_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000020U);
+                  0x00000040U);
 }
 inline float PlayerState::health() const {
   // @@protoc_insertion_point(field_get:statsgate.PlayerState.health)
@@ -7946,7 +8885,7 @@ inline float PlayerState::health() const {
 }
 inline void PlayerState::set_health(float value) {
   _internal_set_health(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
   // @@protoc_insertion_point(field_set:statsgate.PlayerState.health)
 }
 inline float PlayerState::_internal_health() const {
@@ -7960,14 +8899,14 @@ inline void PlayerState::_internal_set_health(float value) {
 
 // float ammo = 5;
 inline bool PlayerState::has_ammo() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000040U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000080U);
   return value;
 }
 inline void PlayerState::clear_ammo() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.ammo_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000040U);
+                  0x00000080U);
 }
 inline float PlayerState::ammo() const {
   // @@protoc_insertion_point(field_get:statsgate.PlayerState.ammo)
@@ -7975,7 +8914,7 @@ inline float PlayerState::ammo() const {
 }
 inline void PlayerState::set_ammo(float value) {
   _internal_set_ammo(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
   // @@protoc_insertion_point(field_set:statsgate.PlayerState.ammo)
 }
 inline float PlayerState::_internal_ammo() const {
@@ -8058,14 +8997,14 @@ inline void PlayerState::set_allocated_odf(::std::string* PROTOBUF_NULLABLE valu
 
 // bool has_target = 7;
 inline bool PlayerState::has_has_target() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000080U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000100U);
   return value;
 }
 inline void PlayerState::clear_has_target() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.has_target_ = false;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000080U);
+                  0x00000100U);
 }
 inline bool PlayerState::has_target() const {
   // @@protoc_insertion_point(field_get:statsgate.PlayerState.has_target)
@@ -8073,7 +9012,7 @@ inline bool PlayerState::has_target() const {
 }
 inline void PlayerState::set_has_target(bool value) {
   _internal_set_has_target(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000100U);
   // @@protoc_insertion_point(field_set:statsgate.PlayerState.has_target)
 }
 inline bool PlayerState::_internal_has_target() const {
@@ -8182,6 +9121,105 @@ inline void PlayerState::set_allocated_orientation(::statsgate::Quat* PROTOBUF_N
 
   _impl_.orientation_ = reinterpret_cast<::statsgate::Quat*>(value);
   // @@protoc_insertion_point(field_set_allocated:statsgate.PlayerState.orientation)
+}
+
+// .statsgate.PlayerControls controls = 10;
+inline bool PlayerState::has_controls() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000008U);
+  PROTOBUF_ASSUME(!value || _impl_.controls_ != nullptr);
+  return value;
+}
+inline void PlayerState::clear_controls() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.controls_ != nullptr) _impl_.controls_->Clear();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000008U);
+}
+inline const ::statsgate::PlayerControls& PlayerState::_internal_controls() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::statsgate::PlayerControls* p = _impl_.controls_;
+  return p != nullptr ? *p : reinterpret_cast<const ::statsgate::PlayerControls&>(::statsgate::_PlayerControls_default_instance_);
+}
+inline const ::statsgate::PlayerControls& PlayerState::controls() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:statsgate.PlayerState.controls)
+  return _internal_controls();
+}
+inline void PlayerState::unsafe_arena_set_allocated_controls(
+    ::statsgate::PlayerControls* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.controls_);
+  }
+  _impl_.controls_ = reinterpret_cast<::statsgate::PlayerControls*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:statsgate.PlayerState.controls)
+}
+inline ::statsgate::PlayerControls* PROTOBUF_NULLABLE PlayerState::release_controls() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+  ::statsgate::PlayerControls* released = _impl_.controls_;
+  _impl_.controls_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::statsgate::PlayerControls* PROTOBUF_NULLABLE PlayerState::unsafe_arena_release_controls() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:statsgate.PlayerState.controls)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+  ::statsgate::PlayerControls* temp = _impl_.controls_;
+  _impl_.controls_ = nullptr;
+  return temp;
+}
+inline ::statsgate::PlayerControls* PROTOBUF_NONNULL PlayerState::_internal_mutable_controls() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.controls_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::statsgate::PlayerControls>(GetArena());
+    _impl_.controls_ = reinterpret_cast<::statsgate::PlayerControls*>(p);
+  }
+  return _impl_.controls_;
+}
+inline ::statsgate::PlayerControls* PROTOBUF_NONNULL PlayerState::mutable_controls()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  ::statsgate::PlayerControls* _msg = _internal_mutable_controls();
+  // @@protoc_insertion_point(field_mutable:statsgate.PlayerState.controls)
+  return _msg;
+}
+inline void PlayerState::set_allocated_controls(::statsgate::PlayerControls* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.controls_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = value->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+  }
+
+  _impl_.controls_ = reinterpret_cast<::statsgate::PlayerControls*>(value);
+  // @@protoc_insertion_point(field_set_allocated:statsgate.PlayerState.controls)
 }
 
 // -------------------------------------------------------------------
